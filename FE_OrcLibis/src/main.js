@@ -1,14 +1,23 @@
 import { createApp } from "vue";
 import App from "./App.vue";
-
-// 1. Import CSS Bootstrap
-// import "bootstrap/dist/css/bootstrap.min.css";
-
-// 2. Import JS Bootstrap (để chạy Modal, Dropdown, Navbar...)
-// import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-// 2. IMPORT FONT AWESOME TẠI ĐÂY
-// import "@fortawesome/fontawesome-free/css/all.min.css";
 import router from "./router";
+import "./assets/css/index.css";
+// Import core
+import { library } from "@fortawesome/fontawesome-svg-core";
 
-createApp(App).use(router).mount("#app");
+// Import icon muốn dùng
+import { faUser, faLock, faBook } from "@fortawesome/free-solid-svg-icons";
+
+// Import component Vue
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+
+// Thêm icon vào library
+library.add(faUser, faLock, faBook);
+
+const app = createApp(App);
+
+app.use(router);
+// Đăng ký component global
+app.component("font-awesome-icon", FontAwesomeIcon);
+
+app.mount("#app");
