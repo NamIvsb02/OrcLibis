@@ -10,7 +10,6 @@ class StaffService {
       Username: payload.Username,
       HoTenNV: payload.HoTenNV,
       Password: payload.Password,
-      ChucVu: payload.ChucVu,
       DiaChi: payload.DiaChi,
       SoDienThoai: payload.SoDienThoai,
     };

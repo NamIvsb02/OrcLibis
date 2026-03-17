@@ -11,8 +11,10 @@ class BookService {
       DonGia: payload.DonGia,
       SoQuyen: payload.SoQuyen,
       NamXuatBan: payload.NamXuatBan,
-      MaNXB: ObjectId.isValid(payload.MaSach) ? new ObjectId(payload.MaSach) : null,
+      MaNXB: ObjectId.isValid(payload.MaNXB) ? new ObjectId(payload.MaNXB) : null,
       TacGia: payload.TacGia,
+      image: payload.image,
+      rate: payload.rate,
     };
     // remove undefined fields
     Object.keys(book).forEach((key) => book[key] === undefined && delete book[key]);

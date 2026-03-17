@@ -8,6 +8,10 @@ exports.create = async (req, res, next) => {
   }
   try {
     const bookService = new BookService(MongoDB.client);
+    const payload = {
+      ...req.body,
+      image: req.file ? req.file.filename : null,
+    };
     const document = await bookService.create(req.body);
     return res.send(document);
   } catch (error) {

@@ -41,13 +41,7 @@ async function autoLockOverdueReaders() {
 }
 
 function startAutoLock() {
-  console.log("AutoLock scheduler started (runs every 1 minute)");
-
   autoLockOverdueReaders();
-
-  setInterval(() => {
-    autoLockOverdueReaders();
-  }, 60 * 1000);
 }
 
 module.exports = startAutoLock;

@@ -9,10 +9,7 @@ class ReaderService {
     const reader = {
       Username: payload.Username,
       Password: payload.Password,
-      HoLot: payload.HoLot,
-      Ten: payload.Ten,
-      NgaySinh: payload.NgaySinh,
-      Phai: payload.Phai,
+      HoTen: payload.HoTen,
       DiaChi: payload.DiaChi,
       SoDienThoai: payload.SoDienThoai,
       TrangThaiThe: payload.TrangThaiThe || "active",

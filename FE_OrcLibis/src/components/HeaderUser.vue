@@ -1,0 +1,171 @@
+<template>
+  <!-- HEADER TOP -->
+  <section class="header__top">
+    <div class="container">
+      <div class="header__top-left">
+        <a href="mailto:thanhnamvo1230@gmail.com">
+          <font-awesome-icon icon="envelope" />
+          <span>thanhnamvo1230@gmail.com</span>
+        </a>
+
+        <a href="#"> <font-awesome-icon icon="phone" /> <span>0123456789</span> </a>
+      </div>
+
+      <div class="header__top-right">
+        <a href="#">
+          <font-awesome-icon :icon="['fab', 'twitter']" />
+        </a>
+
+        <a href="#">
+          <font-awesome-icon :icon="['fab', 'facebook']" />
+        </a>
+
+        <a href="#">
+          <font-awesome-icon :icon="['fab', 'youtube']" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADER -->
+  <header class="header headerUser">
+    <div class="container">
+      <a href="#" class="header__logo">
+        <img class="header__logo-img" src="@/assets/image/logo.png" />
+      </a>
+
+      <div class="header__search">
+        <input v-model="search" class="search__bar" type="text" placeholder="Search" />
+        <button class="search__button" @click="handleSearch">
+          <font-awesome-icon icon="magnifying-glass" class="text-white" />
+        </button>
+      </div>
+
+      <div class="header__action">
+        <div class="action__icon">
+          <font-awesome-icon icon="heart" />
+        </div>
+
+        <div class="action__icon">
+          <font-awesome-icon icon="cart-shopping" />
+        </div>
+
+        <!-- USER PROFILE -->
+        <div class="user-profile">
+          <div class="user_padding">
+            <div class="avatar">
+              <img v-if="isLogin" :src="avatar" alt="avatar" />
+              <font-awesome-icon v-else icon="user" class="text-white" />
+            </div>
+
+            <span class="username">{{ Username }}</span>
+            <font-awesome-icon icon="chevron-down" class="arrow-down text-white" :class="{ rotate: showMenu }" @click="toggleMenu" />
+          </div>
+          <!-- DROPDOWN -->
+          <transition name="dropdown">
+            <div v-if="showMenu" class="user-dropdown">
+              <!-- LOGIN -->
+              <button v-if="!isLogin" class="dropdown-item" @click="goLogin">
+                <font-awesome-icon icon="right-to-bracket" />
+                Login
+              </button>
+
+              <!-- LOGOUT -->
+              <button v-else class="dropdown-item" @click="logout">
+                <font-awesome-icon icon="right-from-bracket" />
+                Logout
+              </button>
+            </div>
+          </transition>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="header__menu">
+      <nav class="nav">
+        <ul class="nav__list">
+          <li>
+            <router-link to="/" class="nav__list-item">
+              <font-awesome-icon icon="compass" />
+              <span>Discover</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/book" class="nav__list-item">
+              <font-awesome-icon icon="book-open" />
+              <span>Books</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/borrow" class="nav__list-item">
+              <font-awesome-icon icon="hand-holding" />
+              <span>Borrow Books</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/publisher" class="nav__list-item">
+              <font-awesome-icon icon="building" />
+              <span>Publishers</span>
+            </router-link>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</template>
+
+<style>
+@import "@/assets/css/home.css";
+</style>
+
+<script>
+import avatarImg from "../assets/image/soldier.jpg";
+export default {
+  name: "HeaderUser",
+
+  data() {
+    return {
+      search: "",
+      Username: "User",
+      avatar: avatarImg,
+      isLogin: false,
+      showMenu: false,
+    };
+  },
+
+  mounted() {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+      this.Username = user.Username || "User";
+      this.avatar = user.avatar || this.avatar;
+      this.isLogin = true;
+    }
+  },
+
+  methods: {
+    handleSearch() {
+      console.log("Search:", this.search);
+    },
+
+    logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      location.reload();
+      // this.$router.push("/login");
+    },
+
+    toggleMenu() {
+      this.showMenu = !this.showMenu;
+    },
+
+    goLogin() {
+      this.$router.push("/login");
+    },
+  },
+};
+</script>

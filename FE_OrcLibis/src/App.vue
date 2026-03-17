@@ -1,15 +1,13 @@
-<style>
-@import "@/assets/css/index.css";
-</style>
+<script setup>
+import { useRoute } from "vue-router";
+
+const route = useRoute();
+</script>
 
 <template>
-  <div style="background-color: #f5f7fa">
-    <router-view class="mt-3" v-slot="{ Component }">
-      <transition name="fade" mode="out-in">
-        <component :is="Component" />
-      </transition>
-    </router-view>
-  </div>
+  <router-view />
 </template>
 
-<script></script>
+<style>
+@import "./assets/css/index.css";
+</style>

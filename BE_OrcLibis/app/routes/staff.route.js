@@ -1,11 +1,19 @@
 const express = require("express");
 const router = express.Router();
 const staffController = require("../controllers/staff.controller");
+const verifyToken = require("../middlewares/auth.middleware");
 
-router.route("/").get(staffController.findAll).post(staffController.create).delete(staffController.deleteAll);
+// ===== Public routes =====
+router.post("/login", staffController.login);
+router.get("/check", staffController.findUsername);
+router.post("/", staffController.create);
 
-router.route("/login").post(staffController.login);
-router.route("/check").get(staffController.findUsername);
-router.route("/:id").get(staffController.findOne).put(staffController.update).delete(staffController.delete);
+// ===== Protected routes =====
+router.get("/", verifyToken, staffController.findAll);
+router.delete("/", verifyToken, staffController.deleteAll);
+
+router.get("/:id", verifyToken, staffController.findOne);
+router.put("/:id", verifyToken, staffController.update);
+router.delete("/:id", verifyToken, staffController.delete);
 
 module.exports = router;

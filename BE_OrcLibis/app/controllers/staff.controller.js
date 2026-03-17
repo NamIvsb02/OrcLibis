@@ -37,6 +37,7 @@ exports.findUsername = async (req, res, next) => {
 
 exports.login = async (req, res, next) => {
   const { Username, Password } = req.body;
+
   try {
     const staffService = new StaffService(MongoDB.client);
     const staff = await staffService.findUsername(Username);
@@ -45,10 +46,18 @@ exports.login = async (req, res, next) => {
       return next(new ApiError(401, "Invalid username or password"));
     }
 
-    const token = jwt.sign({ id: staff._id, username: staff.Username }, config.jwt.secret, { expiresIn: "24h" });
+    const token = jwt.sign(
+      {
+        id: staff._id,
+        username: staff.Username,
+        role: "staff", // 👈 thêm role vào token
+      },
+      config.jwt.secret,
+      { expiresIn: "24h" },
+    );
 
     return res.send({
-      token: token,
+      token,
       user: {
         _id: staff._id,
         Ten: staff.HoTenNV,
@@ -87,7 +96,7 @@ exports.findOne = async (req, res, next) => {
 };
 
 exports.update = async (req, res, next) => {
-  if (Object.keys(req.body).lenght === 0) {
+  if (Object.keys(req.body).length === 0) {
     return next(new ApiError(400, "Data to update can not be empty"));
   }
   try {
