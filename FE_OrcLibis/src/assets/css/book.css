@@ -124,6 +124,7 @@
 }
 
 .book-grid.list .book-card {
+  width: 100%;
   display: flex;
   text-align: left;
   gap: 20px;
@@ -131,7 +132,8 @@
 }
 
 .book-grid.list .book-image {
-  width: 220px;
+  width: 100%;
+  max-width: 240px;
 }
 
 .book-grid.list .book-image-box {
@@ -296,4 +298,264 @@
   color: var(--second-color);
   margin-right: 2px;
   font-size: 18px;
+}
+
+.transparent {
+  color: transparent;
+}
+
+/* BOOK Admin */
+.admin-book-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* BOOK DETAIL */
+.book-detail {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cột */
+  gap: 40px;
+  align-items: start;
+}
+
+/* LEFT - IMAGE */
+.book-image_detail {
+  width: 100%;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.book-image_detail img {
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* RIGHT - INFO */
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* TITLE */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--second-color);
+}
+
+/* META */
+.meta p {
+  margin: 4px 0;
+  color: #777;
+}
+
+/* RATING */
+.rating {
+  color: var(--second-color);
+  font-weight: 500;
+}
+
+/* QUANTITY */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 20px;
+  background: var(--second-color);
+  border: none;
+  color: white;
+}
+
+.borrow {
+  background: var(--second-color);
+  color: white;
+}
+
+.cart {
+  background: var(--second-color);
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .book-detail {
+    grid-template-columns: 1fr; /* mobile 1 cột */
+  }
+}
+
+/* REVIEW DETAIL */
+.review-section {
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* TABS */
+
+.tab {
+  padding: 12px 20px;
+  border: none;
+  background: #f4a340;
+  color: white;
+  border-radius: 6px 6px 0 0;
+}
+
+.tab.active {
+  background: #6b4b47;
+}
+
+/* BOX */
+.review-box {
+  border: 1px solid #ddd;
+  padding: 30px;
+  background: #fff;
+}
+
+.review-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* SUMMARY */
+.review-summary {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* LEFT */
+.summary-left {
+  text-align: center;
+}
+
+.stars {
+  color: orange;
+}
+
+/* MIDDLE */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.bar {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+}
+
+.fill {
+  height: 100%;
+  background: #f4a340;
+  border-radius: 10px;
+}
+
+/* RIGHT */
+.summary-right {
+  text-align: center;
+}
+
+/* LIST */
+.review-list {
+  margin-top: 30px;
+}
+
+.review-item {
+  border-top: 1px solid #eee;
+  padding: 20px 0;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.review-user {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.review-title-item {
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.review-content {
+  margin-top: 8px;
+  color: #555;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .review-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RELATED */
+.related-section {
+  max-width: 1200px;
+  margin: 60px auto;
+}
+
+.related-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: var(--second-color);
+}
+
+/* GRID 4 ITEM */
+.related-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .related-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .related-list {
+    grid-template-columns: 1fr;
+  }
 }

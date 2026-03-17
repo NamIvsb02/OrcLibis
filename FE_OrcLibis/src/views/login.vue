@@ -1,8 +1,8 @@
 <script setup>
-import LoginForm from "@/components/LoginForm.vue";
-import ReaderService from "@/services/reader.service";
+import LoginForm from "../components/LoginForm.vue";
+import ReaderService from "../services/reader.service";
 import { useRouter } from "vue-router";
-import bgImage from "@/assets/image/bg.png";
+import bgImage from "../assets/image/bg.png";
 
 const router = useRouter();
 

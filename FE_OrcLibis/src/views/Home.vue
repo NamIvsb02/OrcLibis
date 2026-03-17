@@ -6,7 +6,7 @@
     <main class="main">
       <!-- SLIDER -->
       <section class="slider">
-        <img class="slider-img" src="@/assets/image/chat.png" />
+        <img class="slider-img" src="../assets/image/chat.png" />
 
         <div class="slider__dra">
           <div class="slider__content">
@@ -122,17 +122,17 @@ export default {
       publishers: [
         {
           name: "Jensen Ackles",
-          img: new URL("@/assets/image/soldier.jpg", import.meta.url).href,
+          img: new URL("../assets/image/soldier.jpg", import.meta.url).href,
           desc: "One of the world’s largest publishers, known for best-selling fiction and non-fiction.",
         },
         {
           name: "Antony Starr",
-          img: new URL("@/assets/image/antony.jpg", import.meta.url).href,
+          img: new URL("../assets/image/antony.jpg", import.meta.url).href,
           desc: "Famous for publishing award-winning literature and global bestsellers.",
         },
         {
           name: "J.K Rowling",
-          img: new URL("@/assets/image/rowling.jpg", import.meta.url).href,
+          img: new URL("../assets/image/rowling.jpg", import.meta.url).href,
           desc: "A leading publisher delivering high-quality books across many genres.",
         },
       ],
@@ -141,19 +141,19 @@ export default {
         {
           title: "Atomic Habits",
           price: "New Arrival",
-          img: new URL("@/assets/image/bg.png", import.meta.url).href,
+          img: new URL("../assets/image/bg.png", import.meta.url).href,
           items: ["Author: James Clear", "Category: Self Development", "Rating: 4.8 / 5", "Pages: 320"],
         },
         {
           title: "The Psychology of Money",
           price: "Popular Book",
-          img: new URL("@/assets/image/bg.png", import.meta.url).href,
+          img: new URL("../assets/image/bg.png", import.meta.url).href,
           items: ["Author: Morgan Housel", "Category: Finance", "Rating: 4.7 / 5", "Pages: 256"],
         },
         {
           title: "Clean Code",
           price: "Recommended",
-          img: new URL("@/assets/image/bg.png", import.meta.url).href,
+          img: new URL("../assets/image/bg.png", import.meta.url).href,
           items: ["Author: Robert C. Martin", "Category: Programming", "Rating: 4.9 / 5", "Pages: 464"],
         },
       ],
@@ -196,5 +196,5 @@ export default {
 </script>
 
 <style>
-@import "@/assets/css/home.css";
+@import "../assets/css/home.css";
 </style>

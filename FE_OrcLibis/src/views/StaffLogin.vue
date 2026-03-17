@@ -1,8 +1,8 @@
 <script setup>
-import LoginForm from "@/components/LoginForm.vue";
-import StaffService from "@/services/staff.service";
+import LoginForm from "../components/LoginForm.vue";
+import StaffService from "../services/staff.service";
 import { useRouter } from "vue-router";
-import bgImage from "@/assets/image/bg.png";
+import bgImage from "../assets/image/bg.png";
 
 const router = useRouter();
 
@@ -15,8 +15,12 @@ const handleLogin = async (data) => {
       return;
     }
 
-    localStorage.setItem("token", result.token);
-    localStorage.setItem("role", "staff");
+    const user = {
+      token: result.token,
+      role: "staff",
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
 
     router.push({ name: "AdminHome" });
   } catch (err) {

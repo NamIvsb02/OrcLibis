@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import BookService from "@/services/book.service";
-import erImg from "@/assets/image/soldier.jpg";
+import BookService from "../services/book.service";
+import erImg from "../assets/image/soldier.jpg";
 
 const books = ref([]);
 const loading = ref(false);

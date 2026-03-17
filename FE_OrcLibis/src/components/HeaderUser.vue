@@ -31,7 +31,7 @@
   <header class="header headerUser">
     <div class="container">
       <a href="#" class="header__logo">
-        <img class="header__logo-img" src="@/assets/image/logo.png" />
+        <img class="header__logo-img" src="../assets/image/logo.png" />
       </a>
 
       <div class="header__search">
@@ -119,7 +119,7 @@
 </template>
 
 <style>
-@import "@/assets/css/home.css";
+@import "../assets/css/home.css";
 </style>
 
 <script>

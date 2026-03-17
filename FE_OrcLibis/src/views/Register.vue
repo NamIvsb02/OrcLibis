@@ -1,8 +1,8 @@
 <script setup>
-import RegisterForm from "@/components/RegisterForm.vue";
+import RegisterForm from "../components/RegisterForm.vue";
 import axios from "axios";
 import { useRouter } from "vue-router";
-import bgImage from "@/assets/image/bg.png";
+import bgImage from "../assets/image/bg.png";
 
 // const router = useRouter();
 

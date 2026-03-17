@@ -59,9 +59,38 @@ const routes = [
     path: "/staff/home",
     name: "AdminHome",
     component: () => import("@/views/AdminHome.vue"),
-    meta: { title: "Welcome back doctor" },
+    meta: { title: "Welcome back doctor", ...staffMeta },
   },
-
+  {
+    path: "/staff/book",
+    name: "StaffBook",
+    component: () => import("@/views/AdminBook.vue"),
+    meta: { title: "Book Management", ...staffMeta },
+  },
+  {
+    path: "/staff/book/add",
+    name: "BookAdd",
+    component: () => import("@/views/AdminBookAdd.vue"),
+    meta: { title: "Book Add", ...staffMeta },
+  },
+  {
+    path: "/staff/book/:id",
+    name: "BookDetail",
+    component: () => import("@/views/AdminBookDetail.vue"),
+    meta: { title: "Book Detail", ...staffMeta },
+  },
+  {
+    path: "/staff/publisher",
+    name: "StaffPublisher",
+    component: () => import("@/views/AdminPublisher.vue"),
+    meta: { title: "Publisher Management", ...staffMeta },
+  },
+  {
+    path: "/staff/borrow",
+    name: "StaffBorrow",
+    component: () => import("@/views/AdminBorrow.vue"),
+    meta: { title: "Borrow Management", ...staffMeta },
+  },
   {
     path: "/:pathMatch(.*)*",
     component: () => import("../views/NotFound.vue"),
@@ -83,7 +112,7 @@ router.beforeEach((to, from, next) => {
 
   // Nếu route cần đăng nhập mà chưa login
   if (to.meta.requiresAuth && !user) {
-    alert("Vui lòng đăng nhập!");
+    alert("Please login!");
     const isStaffRoute = to.path.startsWith("/staff");
     return next({ name: isStaffRoute ? "StaffLogin" : "Login" });
   }
@@ -91,7 +120,7 @@ router.beforeEach((to, from, next) => {
   // Nếu đã login mà cố vào login/register
   if (user && (to.path === "/login" || to.path === "/staff/login" || to.path === "/register")) {
     if (user.role === "staff") {
-      return next("/");
+      return next("/staff/home");
     }
     return next("/");
   }

@@ -8,21 +8,16 @@
           <span>thanhnamvo1230@gmail.com</span>
         </a>
 
-        <a href="#"> <font-awesome-icon icon="phone" /> <span>0123456789</span> </a>
+        <a href="#">
+          <font-awesome-icon icon="phone" />
+          <span>0123456789</span>
+        </a>
       </div>
 
       <div class="header__top-right">
-        <a href="#">
-          <font-awesome-icon :icon="['fab', 'twitter']" />
-        </a>
-
-        <a href="#">
-          <font-awesome-icon :icon="['fab', 'facebook']" />
-        </a>
-
-        <a href="#">
-          <font-awesome-icon :icon="['fab', 'youtube']" />
-        </a>
+        <a href="#"><font-awesome-icon :icon="['fab', 'twitter']" /></a>
+        <a href="#"><font-awesome-icon :icon="['fab', 'facebook']" /></a>
+        <a href="#"><font-awesome-icon :icon="['fab', 'youtube']" /></a>
       </div>
     </div>
   </section>
@@ -31,9 +26,10 @@
   <header class="header headerUser">
     <div class="container">
       <a href="#" class="header__logo">
-        <img class="header__logo-img" src="@/assets/image/logo.png" />
+        <img class="header__logo-img" src="../assets/image/logo.png" />
       </a>
 
+      <!-- SEARCH -->
       <div class="header__search">
         <input v-model="search" class="search__bar" type="text" placeholder="Search" />
         <button class="search__button" @click="handleSearch">
@@ -41,29 +37,23 @@
         </button>
       </div>
 
+      <!-- USER -->
       <div class="header__action">
-        <!-- USER PROFILE -->
         <div class="user-profile">
           <div class="user_padding">
             <div class="avatar">
-              <img v-if="isLogin" :src="avatar" alt="avatar" />
+              <img v-if="isLogin" :src="avatar" />
               <font-awesome-icon v-else icon="user" class="text-white" />
             </div>
 
             <span class="username">Admin</span>
             <font-awesome-icon icon="chevron-down" class="arrow-down text-white" :class="{ rotate: showMenu }" @click="toggleMenu" />
           </div>
+
           <!-- DROPDOWN -->
           <transition name="dropdown">
             <div v-if="showMenu" class="user-dropdown">
-              <!-- LOGIN -->
-              <button v-if="!isLogin" class="dropdown-item" @click="goLogin">
-                <font-awesome-icon icon="right-to-bracket" />
-                Login
-              </button>
-
-              <!-- LOGOUT -->
-              <button v-else class="dropdown-item" @click="logout">
+              <button class="dropdown-item" @click="logout">
                 <font-awesome-icon icon="right-from-bracket" />
                 Logout
               </button>
@@ -72,15 +62,51 @@
         </div>
       </div>
     </div>
+
+    <!-- MENU (THAY SIDEBAR) -->
+    <div class="header__menu">
+      <nav class="nav">
+        <ul class="nav__list">
+          <li>
+            <router-link to="/staff/home" class="nav__list-item">
+              <font-awesome-icon icon="compass" />
+              <span>Discover</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/staff/book" class="nav__list-item">
+              <font-awesome-icon icon="book-open" />
+              <span>Books</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/staff/borrow" class="nav__list-item">
+              <font-awesome-icon icon="hand-holding" />
+              <span>Borrow Books</span>
+            </router-link>
+          </li>
+
+          <li>
+            <router-link to="/staff/publisher" class="nav__list-item">
+              <font-awesome-icon icon="building" />
+              <span>Publishers</span>
+            </router-link>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
 </template>
 
 <style>
-@import "@/assets/css/home.css";
+@import "../assets/css/home.css";
 </style>
 
 <script>
 import avatarImg from "../assets/image/soldier.jpg";
+
 export default {
   name: "HeaderAdmin",
 
@@ -94,11 +120,8 @@ export default {
   },
 
   mounted() {
-    const staff = localStorage.getItem("token");
-
-    if (staff) {
-      this.isLogin = true;
-    }
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user?.token) this.isLogin = true;
   },
 
   methods: {
@@ -107,18 +130,12 @@ export default {
     },
 
     logout() {
-      localStorage.removeItem("token");
-      localStorage.removeItem("staff");
+      localStorage.removeItem("user");
       location.reload();
-      // this.$router.push("/login");
     },
 
     toggleMenu() {
       this.showMenu = !this.showMenu;
-    },
-
-    goLogin() {
-      this.$router.push("/staff/login");
     },
   },
 };
