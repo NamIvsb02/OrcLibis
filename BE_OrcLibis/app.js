@@ -11,8 +11,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(buildPath));
 
+app.use("/api/upload", express.static("app/uploads"));
 app.use("/api/", mainRouter);
-app.use("/api/uploads", express.static("app/uploads"));
 
 app.get("/", (req, res) => {
   res.json({ message: "Welcome back, Doctor" });

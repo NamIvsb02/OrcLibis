@@ -80,6 +80,12 @@ const routes = [
     meta: { title: "Book Detail", ...staffMeta },
   },
   {
+    path: "/book/:id",
+    name: "BookDetailUser",
+    component: () => import("@/views/UserBookDetail.vue"),
+    meta: { title: "Book Detail" },
+  },
+  {
     path: "/staff/publisher",
     name: "StaffPublisher",
     component: () => import("@/views/AdminPublisher.vue"),

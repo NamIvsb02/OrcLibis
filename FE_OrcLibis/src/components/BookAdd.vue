@@ -1,0 +1,183 @@
+<template>
+  <div class="page-wrapper">
+    <Form class="product-form" :validation-schema="bookFormSchema" :initial-values="initialBook" @submit="submitBook">
+      <aside class="form-sidebar">
+        <div class="card">
+          <h3 class="card-title">Book Images</h3>
+
+          <div class="image-display">
+            <div class="image-preview-box">
+              <img v-if="initialBook.image" :src="`/api/upload/${initialBook.image}`" />
+              <div v-else class="placeholder">No Image</div>
+            </div>
+          </div>
+
+          <!-- Input ẩn để chọn file -->
+          <input ref="fileInput" type="file" accept="image/*" style="display: none" @change="uploadImage" />
+
+          <!-- Nút thêm ảnh mới -->
+          <button type="button" class="btn-add-more" @click="triggerFileInput">Add Another Image</button>
+        </div>
+      </aside>
+
+      <main class="form-main">
+        <div class="card">
+          <h3 class="card-title">Information</h3>
+
+          <div class="form-group">
+            <label>Book Name</label>
+            <Field name="TenSach" type="text" placeholder="Enter book name" />
+            <ErrorMessage name="TenSach" class="error" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Author</label>
+              <Field name="TacGia" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Publisher</label>
+              <Field name="MaNXB" as="select">
+                <option value="" disabled>-- Choose Publisher --</option>
+                <option v-for="pub in publishers" :key="pub._id" :value="pub._id">
+                  {{ pub.TenNXB }}
+                </option>
+              </Field>
+            </div>
+          </div>
+
+          <div class="form-row three-cols">
+            <div class="form-group">
+              <label>Quantity</label>
+              <Field name="SoQuyen" type="number" />
+            </div>
+            <div class="form-group">
+              <label>Year Publish</label>
+              <Field name="NamXuatBan" type="number" />
+            </div>
+            <div class="form-group">
+              <label>Rating</label>
+              <Field name="rate" type="number" step="1" :max="5" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn" @click="cancel">Cancel</button>
+            <button type="submit" class="btn">Add Book</button>
+          </div>
+        </div>
+      </main>
+    </Form>
+  </div>
+</template>
+
+<script>
+import { Form, Field, ErrorMessage } from "vee-validate";
+import * as yup from "yup";
+import PublisherService from "../services/publisher.service";
+import BookService from "../services/book.service";
+
+export default {
+  components: { Form, Field, ErrorMessage },
+
+  data() {
+    const bookFormSchema = yup.object().shape({
+      TenSach: yup.string().required("Book name is required").min(2, "Book name must be at least 2 characters").max(100, "Book name must be at most 100 characters"),
+
+      TacGia: yup.string().required("Author is required").min(3, "Author name must be at least 3 characters").max(50, "Author name must be at most 50 characters"),
+
+      MaNXB: yup.string().required("Publisher is required"),
+
+      NamXuatBan: yup.number().typeError("Year must be a number").required("Year is required").max(new Date().getFullYear(), "Year cannot be in the future"),
+
+      SoQuyen: yup.number().typeError("Quantity must be a number").required("Quantity is required").integer("Quantity must be an integer").min(0, "Quantity cannot be negative"),
+
+      rate: yup.number().typeError("Rating must be a number").min(0, "Rating must be at least 0").max(5, "Rating must be at most 5").required("Rating is required"),
+    });
+
+    return {
+      bookFormSchema,
+      publishers: [],
+
+      initialBook: {
+        TenSach: "",
+        TacGia: "",
+        MaNXB: "",
+        NamXuatBan: "",
+        SoQuyen: 0,
+        image: "",
+        rate: 0,
+      },
+    };
+  },
+
+  mounted() {
+    this.getAllPublishers();
+  },
+
+  methods: {
+    async getAllPublishers() {
+      try {
+        this.publishers = await PublisherService.getAll();
+      } catch (error) {
+        console.log("get error NXB:", error);
+      }
+    },
+
+    // Mở dialog chọn file
+    triggerFileInput() {
+      this.$refs.fileInput.click();
+    },
+
+    // Upload file lên server
+    async uploadImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append("image", file);
+
+      try {
+        const res = await fetch("/api/book/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          this.initialBook.image = data.filename;
+        } else {
+          alert(data.message || "Upload image successfully");
+        }
+      } catch (err) {
+        alert("Upload error");
+      }
+    },
+
+    cancel() {
+      this.$router.push("/staff/book");
+    },
+
+    // Submit form sách
+    async submitBook(values) {
+      try {
+        const book = {
+          ...values,
+          image: this.initialBook.image,
+        };
+
+        await BookService.create(book);
+        alert("Thêm sách thành công");
+        this.$router.push("/staff/book");
+      } catch (error) {
+        console.log("Lỗi thêm sách:", error);
+        alert("Lỗi khi thêm sách");
+      }
+    },
+  },
+};
+</script>
+
+<style>
+@import "../assets/css/book.css";
+</style>

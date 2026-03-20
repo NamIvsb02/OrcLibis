@@ -105,7 +105,7 @@
 </style>
 
 <script>
-import avatarImg from "../assets/image/soldier.jpg";
+import avatarImg from "../assets/image/avt.jpg";
 
 export default {
   name: "HeaderAdmin",

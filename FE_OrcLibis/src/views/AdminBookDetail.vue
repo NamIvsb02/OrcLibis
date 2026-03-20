@@ -6,7 +6,6 @@ import BookDetail from "../components/BookDetail.vue";
 
 <template>
   <HeaderAdmin />
-  <h1>Book Detail</h1>
   <BookDetail />
   <FooterComp />
 </template>

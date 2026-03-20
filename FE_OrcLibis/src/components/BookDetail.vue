@@ -1,12 +1,15 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
-import { useRoute } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 import BookService from "../services/book.service";
 import erImg from "../assets/image/soldier.jpg";
 import img1 from "../assets/image/soldier.jpg";
 import img2 from "../assets/image/soldier.jpg";
 import img3 from "../assets/image/soldier.jpg";
 import img4 from "../assets/image/soldier.jpg";
+
+const router = useRouter();
+const route = useRoute();
 
 const user = ref(JSON.parse(localStorage.getItem("user")));
 
@@ -49,7 +52,25 @@ const relatedBooks = [
   },
 ];
 
-const route = useRoute();
+const visitsCount = ref(0);
+const target = Math.floor(Math.random() * 50) + 10;
+
+const animateCount = () => {
+  const duration = 3500;
+  const start = performance.now();
+
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+
+    visitsCount.value = Math.floor(progress * target);
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  };
+
+  requestAnimationFrame(update);
+};
 
 const book = ref({});
 
@@ -59,7 +80,7 @@ const getBook = async () => {
 
     book.value = {
       ...data,
-      image: data.image ? `http://localhost:3000/api/uploads/${data.image}` : erImg,
+      image: data.image ? `http://localhost:3000/api/upload/${data.image}` : erImg,
       rate: data.rate ?? 0,
     };
   } catch (err) {
@@ -73,21 +94,24 @@ const handleEdit = () => {
 };
 
 const handleDelete = async () => {
-  if (!confirm("Bạn có chắc muốn xóa sách này không?")) return;
+  if (!confirm("Are you sure?")) return;
 
   try {
-    await BookService.delete(book._id);
-    alert("Xóa thành công!");
+    await BookService.delete(book.value._id);
+    alert("Delete success!");
 
     // quay về list
-    route.push("/staff/book");
+    router.push("/staff/book");
   } catch (error) {
     console.error(error);
-    alert("Xóa thất bại!");
+    alert("Delete failed!");
   }
 };
 
-onMounted(getBook);
+onMounted(() => {
+  getBook();
+  animateCount();
+});
 
 const handleBorrow = () => {
   console.log("Mượn sách:", book.value, "SL:", quantity.value);
@@ -110,9 +134,11 @@ const handleAddCart = () => {
         <h2 class="title">{{ book.TenSach }}</h2>
 
         <div class="meta">
-          <p><font-awesome-icon icon="user" /> {{ book.TacGia }}</p>
-          <p>{{ book.NamXuatBan }}</p>
+          <p><font-awesome-icon icon="user" /> Author: {{ book.TacGia }}</p>
+          <p><font-awesome-icon icon="user" /> Publisher: {{ book.nxb_info?.TenNXB }}</p>
           <p><font-awesome-icon icon="book" /> Còn: {{ book.SoQuyen }}</p>
+          <p><font-awesome-icon icon="eye" /> People are viewing this right now: {{ visitsCount }}</p>
+          <p>Publication year: {{ book.NamXuatBan }}</p>
         </div>
 
         <div class="rating">
@@ -121,7 +147,6 @@ const handleAddCart = () => {
         </div>
 
         <div class="actions">
-          <!-- USER thường -->
           <template v-if="!isStaff">
             <button class="btn" @click="handleBorrow">
               <font-awesome-icon icon="book-open" />
@@ -130,7 +155,7 @@ const handleAddCart = () => {
 
             <button class="btn" @click="handleAddCart">
               <font-awesome-icon icon="cart-shopping" />
-              Giỏ hàng
+              Thêm vào giỏ hàng
             </button>
           </template>
 

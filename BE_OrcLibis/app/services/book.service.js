@@ -8,7 +8,6 @@ class BookService {
   extractBookData(payload) {
     const book = {
       TenSach: payload.TenSach,
-      DonGia: payload.DonGia,
       SoQuyen: payload.SoQuyen,
       NamXuatBan: payload.NamXuatBan,
       MaNXB: ObjectId.isValid(payload.MaNXB) ? new ObjectId(payload.MaNXB) : null,
@@ -36,27 +35,23 @@ class BookService {
 
   async find(filter) {
     const cursor = await this.Book.aggregate([
-      // 1. $match: Lọc dữ liệu theo điều kiện (tương đương với filter trong find)
       {
         $match: filter,
       },
-      // 2. $lookup: Thực hiện Join với bảng NHAXUATBAN
+
       {
         $lookup: {
-          from: "NhaXuatBan", // Tên chính xác của collection Nhà xuất bản trong DB
-          localField: "MaNXB", // Tên trường khóa ngoại trong collection SACH (lưu ID của NXB)
-          foreignField: "_id", // Tên trường khóa chính trong collection NHAXUATBAN
-          as: "nxb_info", // Tên field mới sẽ chứa thông tin NXB
+          from: "NhaXuatBan",
+          localField: "MaNXB",
+          foreignField: "_id",
+          as: "nxb_info",
         },
       },
 
-      // 3. $unwind: (Tùy chọn)
-      // Vì $lookup trả về mảng (ví dụ: nxb_info: [{...}]),
-      // lệnh này giúp "bóc" nó ra thành object (nxb_info: {...}) cho dễ dùng.
       {
         $unwind: {
           path: "$nxb_info",
-          preserveNullAndEmptyArrays: true, // Quan trọng: Nếu sách chưa có NXB thì vẫn hiện sách (Left Join)
+          preserveNullAndEmptyArrays: true,
         },
       },
     ]);

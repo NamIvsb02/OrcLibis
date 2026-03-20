@@ -3,7 +3,6 @@ const multer = require("multer");
 const router = express.Router();
 const BookController = require("../controllers/book.controller");
 
-// cấu hình nơi lưu ảnh
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "app/uploads/");
@@ -15,7 +14,12 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-router.route("/").get(BookController.findAll).post(upload.single("image"), BookController.create).delete(BookController.deleteAll);
+router.post("/upload", upload.single("image"), (req, res) => {
+  if (!req.file) return res.status(400).json({ message: "No file uploaded" });
+  res.json({ filename: req.file.filename });
+});
+
+router.route("/").get(BookController.findAll).post(BookController.create).delete(BookController.deleteAll);
 
 router.route("/:id").get(BookController.findOne).put(BookController.update).delete(BookController.delete);
 

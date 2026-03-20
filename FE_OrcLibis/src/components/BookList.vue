@@ -1,11 +1,13 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import BookService from "../services/book.service";
 import erImg from "../assets/image/soldier.jpg";
 
 const books = ref([]);
 const loading = ref(false);
-const viewMode = ref("grid"); // grid | list
+const viewMode = ref("grid");
+const router = useRouter();
 
 const getAllBooks = async () => {
   loading.value = true;
@@ -13,16 +15,19 @@ const getAllBooks = async () => {
   try {
     const data = await BookService.getAll();
 
-    // thêm ảnh fake để hiển thị
     books.value = data.map((book) => ({
       ...book,
-      image: book.image ? `http://localhost:3000/api/uploads/${book.image}` : erImg,
+      image: book.image ? `http://localhost:3000/api/upload/${book.image}` : erImg,
     }));
   } catch (error) {
     console.error("Lỗi lấy sách:", error);
   } finally {
     loading.value = false;
   }
+};
+
+const goToDetail = (id) => {
+  router.push(`/book/${id}`);
 };
 
 onMounted(() => {
@@ -88,7 +93,7 @@ onMounted(() => {
       </div>
 
       <div :class="['book-grid', viewMode]">
-        <div v-for="book in books" :key="book._id" class="book-card">
+        <div v-for="book in books" :key="book._id" class="book-card" @click="goToDetail(book._id)">
           <div class="book-image-box">
             <img :src="book.image" class="book-image" />
             <div class="book-actions">

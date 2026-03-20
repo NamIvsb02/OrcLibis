@@ -123,7 +123,7 @@
 </style>
 
 <script>
-import avatarImg from "../assets/image/soldier.jpg";
+import avatarImg from "../assets/image/avt.jpg";
 export default {
   name: "HeaderUser",
 
@@ -131,7 +131,7 @@ export default {
     return {
       search: "",
       Username: "User",
-      avatar: avatarImg,
+      avatar: null,
       isLogin: false,
       showMenu: false,
     };
@@ -142,7 +142,7 @@ export default {
 
     if (user) {
       this.Username = user.Username || "User";
-      this.avatar = user.avatar || this.avatar;
+      this.avatar = user.avatar || avatarImg;
       this.isLogin = true;
     }
   },

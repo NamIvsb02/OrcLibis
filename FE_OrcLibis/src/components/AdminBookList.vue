@@ -17,7 +17,7 @@ const getAllBooks = async () => {
 
     books.value = data.map((book) => ({
       ...book,
-      image: book.image ? `http://localhost:3000/api/uploads/${book.image}` : erImg,
+      image: book.image ? `/api/upload/${book.image}` : erImg,
       rate: book.rate ?? 0,
     }));
   } catch (err) {
