@@ -40,7 +40,7 @@ const routes = [
   {
     path: "/borrow",
     name: "Borrow",
-    component: () => import("@/views/Borrow.vue"),
+    component: () => import("@/views/UserBorrow.vue"),
     meta: { title: "Borrow" },
   },
   {

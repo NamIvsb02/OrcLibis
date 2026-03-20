@@ -711,3 +711,32 @@ select {
   font-size: 12px;
   margin-top: 4px;
 }
+
+/* BORROW */
+.borrow-form-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.borrow-form-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.text-success {
+  font-weight: bold;
+}

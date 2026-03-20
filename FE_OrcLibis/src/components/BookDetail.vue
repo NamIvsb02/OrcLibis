@@ -2,6 +2,8 @@
 import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import BookService from "../services/book.service";
+import BorrowService from "../services/borrow.service";
+import BorrowForm from "../components/BorrowForm.vue";
 import erImg from "../assets/image/soldier.jpg";
 import img1 from "../assets/image/soldier.jpg";
 import img2 from "../assets/image/soldier.jpg";
@@ -10,6 +12,7 @@ import img4 from "../assets/image/soldier.jpg";
 
 const router = useRouter();
 const route = useRoute();
+const emit = defineEmits(["borrow"]);
 
 const user = ref(JSON.parse(localStorage.getItem("user")));
 
@@ -51,6 +54,8 @@ const relatedBooks = [
     rate: 4,
   },
 ];
+
+const showBorrowForm = ref(false);
 
 const visitsCount = ref(0);
 const target = Math.floor(Math.random() * 50) + 10;
@@ -114,16 +119,28 @@ onMounted(() => {
 });
 
 const handleBorrow = () => {
-  console.log("Mượn sách:", book.value, "SL:", quantity.value);
+  showBorrowForm.value = true;
+};
+
+const confirmBorrow = async (payload) => {
+  try {
+    await BorrowService.create(payload); // gọi API
+    alert("Đã gửi yêu cầu mượn sách!");
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi khi mượn sách!");
+  }
 };
 
 const handleAddCart = () => {
-  console.log("Thêm vào giỏ:", book.value, "SL:", quantity.value);
+  console.log("Thêm vào giỏ:");
 };
 </script>
 
 <template>
   <div>
+    <BorrowForm v-if="showBorrowForm" :book="book" @close="showBorrowForm = false" @confirm="confirmBorrow" />
+
     <!-- BOOK DETAIL -->
     <div v-if="book._id" class="book-detail">
       <div class="book-image_detail">
