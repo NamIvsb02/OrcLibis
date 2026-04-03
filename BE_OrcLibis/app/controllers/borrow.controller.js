@@ -38,7 +38,7 @@ exports.findByUser = async (req, res, next) => {
   try {
     const borrowService = new BorrowService(MongoDB.client);
     const documents = await borrowService.find({
-      MaDocGia: req.params?.id,
+      MaDocGia: new ObjectId(req.params.id),
     });
     return res.send(documents);
   } catch (error) {
@@ -67,10 +67,8 @@ exports.update = async (req, res, next) => {
   try {
     const borrowService = new BorrowService(MongoDB.client);
     const document = await borrowService.update(req.params.id, req.body);
-    if (!document) {
-      return next(new ApiError(404, "Book borrow not found"));
-    }
-    return res.send(document);
+
+    return res.send({ message: "Update succesfully" });
   } catch (error) {
     return next(new ApiError(500, `Error updating book borrow with id=${req.params.id}`));
   }

@@ -1,29 +1,64 @@
 <script setup>
 import HeaderUser from "../components/HeaderUser.vue";
 import FooterComp from "../components/Footer.vue";
+import BookBorrowList from "../components/BorrowList.vue";
+import BookBorrowService from "../services/borrow.service";
+import { getUserData } from "../utils/auth.utils";
 import { ref, onMounted } from "vue";
+const normalize = (s) => s?.trim().toLowerCase();
 
 const bookBorrows = ref([]);
+const currentUser = getUserData();
 
-onMounted(() => {
-  bookBorrows.value = JSON.parse(localStorage.getItem("BookBorrowList") || "[]");
-});
+const fetchBorrows = async () => {
+  try {
+    const all = await BookBorrowService.getAll();
+    bookBorrows.value = all.filter((b) => String(b.MaDocGia) === String(currentUser._id));
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+const handleCancel = async (item) => {
+  if (!confirm("Bạn có chắc muốn hủy yêu cầu này?")) return;
+
+  try {
+    await BookBorrowService.update(item._id, {
+      TrangThai: "Đã hủy",
+    });
+
+    alert("Đã hủy thành công!");
+    await fetchBorrows();
+  } catch (error) {
+    alert("Lỗi: " + error.message);
+  }
+};
+
+onMounted(fetchBorrows);
 </script>
 
 <template>
   <HeaderUser />
-  <div class="borrow-list">
-    <h2>Sách đã mượn</h2>
-    <div v-if="bookBorrows.length">
-      <div v-for="book in bookBorrows" :key="book._id" class="borrow-item">
-        <img :src="book.image" alt="" />
-        <div>
-          <p>{{ book.TenSach }}</p>
-          <p>{{ book.TacGia }} • {{ book.nxb_info?.TenNXB }}</p>
-        </div>
-      </div>
-    </div>
-    <p v-else>Chưa mượn sách nào</p>
+
+  <div class="m-auto" style="max-width: 1200px">
+    <BookBorrowList :borrows="bookBorrows" :role="currentUser?.role">
+      <template #actions="{ item }">
+        <button v-if="normalize(item.TrangThai) === 'chờ duyệt'" @click="handleCancel(item)" class="cancel-button-borrow">Hủy</button>
+
+        <span v-else-if="normalize(item.TrangThai) === 'đang mượn'"> Đang mượn </span>
+
+        <span v-else-if="normalize(item.TrangThai) === 'đã trả'"> Hoàn tất </span>
+
+        <span v-else-if="normalize(item.TrangThai) === 'đã hủy'"> Đã hủy </span>
+
+        <span v-else-if="normalize(item.TrangThai) === 'đã từ chối'"> Bị từ chối </span>
+      </template>
+    </BookBorrowList>
   </div>
+
   <FooterComp />
 </template>
+
+<style>
+@import "../assets/css/book.css";
+</style>

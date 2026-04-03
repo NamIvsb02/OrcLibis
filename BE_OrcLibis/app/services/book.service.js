@@ -69,20 +69,16 @@ class BookService {
     const filter = {
       _id: ObjectId.isValid(id) ? new ObjectId(id) : null,
     };
+
     const update = this.extractBookData(payload);
 
-    const updatedBook = await this.Book.findOneAndUpdate(
-      filter,
-      { $set: update },
-      { returnDocument: "after" }, // Trả về document sau khi update
-    );
+    const result = await this.Book.findOneAndUpdate(filter, { $set: update }, { returnDocument: "after" });
 
-    if (!updatedBook) {
+    if (!result || !result.value) {
       return null;
     }
 
-    const result = await this.find({ _id: updatedBook._id });
-    return result[0];
+    return result.value;
   }
 
   async delete(id) {

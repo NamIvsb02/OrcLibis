@@ -338,7 +338,6 @@
   object-fit: contain;
 }
 
-/* RIGHT - INFO */
 .book-info {
   display: flex;
   flex-direction: column;
@@ -384,6 +383,7 @@
   display: flex;
   gap: 16px;
   margin-top: 20px;
+  justify-content: center;
 }
 
 .btn {
@@ -731,12 +731,340 @@ select {
   max-width: 90%;
 }
 
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 5px;
-}
-
 .text-success {
   font-weight: bold;
+}
+
+.borrow-header {
+  color: #f4a340;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-size: 30px;
+}
+
+.borrow-list {
+  padding: 30px;
+}
+
+.borrow-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: 0.2s;
+}
+
+.borrow-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-author {
+  font-size: 14px;
+  color: #555;
+}
+
+.book-nxb {
+  font-size: 13px;
+  color: #888;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  margin-top: 50px;
+  font-size: 18px;
+}
+/* borrow */
+.borrow-container {
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  background: #eee;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.count {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+/* Card */
+.borrow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.book-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 10px;
+}
+
+.info h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.date {
+  font-size: 13px;
+  color: #666;
+}
+
+.overdue {
+  color: red;
+  font-weight: bold;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #ddd;
+}
+
+.overdue-badge {
+  display: inline-block;
+  margin-top: 5px;
+  background: red;
+  color: white;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+/* ===== TABLE BORROW ===== */
+
+.table-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.borrow-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.borrow-table th {
+  background: #f8f9fa;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.borrow-table td {
+  padding: 12px;
+  border-top: 1px solid #eee;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* book cell */
+.book-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.thumb {
+  width: 170px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.book-name {
+  font-size: 16px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.borrow-book-detail {
+  margin-left: 40px;
+  text-align: left;
+}
+
+.text-muted {
+  color: #f97316;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* trạng thái */
+.status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.status.Đangmượn {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.status.Đãtrả {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.Chờduyệt {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* overdue */
+.overdue {
+  color: red;
+  font-weight: bold;
+}
+
+.overdue-badge {
+  display: inline-block;
+  margin-top: 4px;
+  background: red;
+  color: white;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+
+/* empty */
+.empty-table {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+}
+
+/* STAFF ACTIONS */
+.staff-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-approve {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #28a745;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-approve:hover {
+  background: #218838;
+}
+
+.btn-reject {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #dc3545;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reject:hover {
+  background: #c82333;
+}
+
+.btn-cancel {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: none;
+  background: #dc3545;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #c82333;
+}
+
+.reading {
+  color: green;
+  font-weight: bold;
+}
+
+.done {
+  color: #6c757d;
+}
+
+.reject {
+  color: red;
+}
+
+.cancel-button-borrow {
+  background-color: var(--second-color);
+  width: 120px;
+  border-radius: 20px;
+  padding: 5px 2px;
+  margin-bottom: 13px;
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.deny-button-borrow {
+  background-color: var(--primary-color);
+  width: 120px;
+  border-radius: 20px;
+  padding: 5px 2px;
+  margin-bottom: 13px;
+  margin-left: 23px;
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cancel-button-borrow:hover {
+  transform: scale(1.1);
+  background-color: var(--primary-color);
+}
+
+.deny-button-borrow:hover {
+  transform: scale(1.1);
+  background-color: var(--second-color);
+}
+
+.borrow-btn-box {
+  margin: auto;
 }

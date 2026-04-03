@@ -16,14 +16,14 @@ const currentUser = getUserData();
 // Ngày mượn
 const borrowData = ref({
   NgayMuon: new Date().toISOString().slice(0, 10),
+  NgayTra: "",
 });
 
 // Số ngày mượn
 const borrowDuration = ref(7);
 
-// Schema validation
 const schema = yup.object({
-  borrowDuration: yup.number().required("Vui lòng nhập số ngày mượn").min(1, "Mượn ít nhất 1 ngày").max(30, "Mượn nhiều nhất 30 ngày").integer("Phải là số nguyên"),
+  borrowDuration: yup.number().required("Vui lòng nhập số ngày mượn").min(1, "Ít nhất 1 ngày").max(30, "Tối đa 30 ngày"),
 });
 
 // Tính ngày trả
@@ -34,8 +34,15 @@ const calculatedReturnDate = computed(() => {
   return date.toLocaleDateString("vi-VN");
 });
 
+const calculatedReturnDateRaw = computed(() => {
+  if (!borrowDuration.value) return null;
+  const date = new Date(borrowData.value.NgayMuon);
+  date.setDate(date.getDate() + parseInt(borrowDuration.value));
+  return date;
+});
+
 // Submit form
-const submitBorrow = (values) => {
+const submitBorrow = () => {
   if (!book) return; // phòng trường hợp chưa load
 
   const muonDate = new Date();
@@ -44,7 +51,7 @@ const submitBorrow = (values) => {
     MaSach: book._id,
     MaDocGia: currentUser._id,
     NgayMuon: muonDate,
-    SoNgayMuon: values.borrowDuration,
+    NgayTra: calculatedReturnDateRaw.value,
     TrangThai: "Đang mượn",
   };
 
@@ -56,7 +63,7 @@ const submitBorrow = (values) => {
 <template>
   <div class="borrow-form-backdrop">
     <div class="borrow-form-content">
-      <h3>Mượn sách: {{ book.TenSach }}</h3>
+      <h3 class="borrow-header">Mượn sách: {{ book.TenSach }}</h3>
 
       <Form @submit="submitBorrow" :validation-schema="schema">
         <div class="form-group">
@@ -66,7 +73,7 @@ const submitBorrow = (values) => {
 
         <div class="form-group">
           <label>Số ngày mượn</label>
-          <Field name="borrowDuration" type="number" class="form-control" v-model="borrowDuration" />
+          <Field name="borrowDuration" type="number" class="form-control" v-model="borrowDuration" :min="1" :max="30" />
           <ErrorMessage name="borrowDuration" class="text-danger mt-1" />
           <div class="text-success mt-1">Hạn trả: {{ calculatedReturnDate }}</div>
         </div>

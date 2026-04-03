@@ -8,15 +8,28 @@ class BorrowService {
   }
 
   extractBorrowData(payload) {
-    const Borrow = {
-      MaDocGia: ObjectId.isValid(payload.MaDocGia) ? new ObjectId(payload.MaDocGia) : null,
-      MaSach: ObjectId.isValid(payload.MaSach) ? new ObjectId(payload.MaSach) : null,
-      NgayMuon: payload.NgayMuon ? new Date(payload.NgayMuon) : undefined,
-      NgayTra: payload.NgayTra ? new Date(payload.NgayTra) : undefined,
-      TrangThai: payload.TrangThai,
-    };
+    const Borrow = {};
 
-    Object.keys(Borrow).forEach((key) => Borrow[key] === undefined && delete Borrow[key]);
+    if (payload.MaDocGia && ObjectId.isValid(payload.MaDocGia)) {
+      Borrow.MaDocGia = new ObjectId(payload.MaDocGia);
+    }
+
+    if (payload.MaSach && ObjectId.isValid(payload.MaSach)) {
+      Borrow.MaSach = new ObjectId(payload.MaSach);
+    }
+
+    if (payload.NgayMuon) {
+      Borrow.NgayMuon = new Date(payload.NgayMuon);
+    }
+
+    if (payload.NgayTra) {
+      Borrow.NgayTra = new Date(payload.NgayTra);
+    }
+
+    if (payload.TrangThai) {
+      Borrow.TrangThai = payload.TrangThai;
+    }
+
     return Borrow;
   }
 
@@ -66,6 +79,17 @@ class BorrowService {
         $unwind: {
           path: "$sach_info",
           preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $addFields: {
+          "sach_info.image": {
+            $cond: {
+              if: { $ifNull: ["$sach_info.image", false] },
+              then: { $concat: ["http://localhost:3000/api/upload/", "$sach_info.image"] },
+              else: null,
+            },
+          },
         },
       },
     ]);
@@ -125,10 +149,10 @@ class BorrowService {
   async findOverdue() {
     const today = new Date();
 
-    return await this.Borrow.find({
+    return await this.find({
       NgayTra: { $lt: today },
       TrangThai: "Đang mượn",
-    }).toArray();
+    });
   }
 }
 
