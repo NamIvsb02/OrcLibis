@@ -6,6 +6,17 @@ import BookList from "../components/BookList.vue";
 
 <template>
   <HeaderUser />
+  <section class="reveal reveal-section">
+    <div class="container">
+      <div class="reveal__content">
+        <h1 class="tittle">Book</h1>
+      </div>
+    </div>
+  </section>
   <BookList />
   <FooterComp />
 </template>
+
+<style>
+@import "../assets/css/book.css";
+</style>

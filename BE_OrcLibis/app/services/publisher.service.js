@@ -8,6 +8,7 @@ class PublisherService {
   extractPublisherData(payload) {
     const publisher = {
       TenNXB: payload.TenNXB,
+      SDT: payload.SDT,
       DiaChi: payload.DiaChi,
     };
 

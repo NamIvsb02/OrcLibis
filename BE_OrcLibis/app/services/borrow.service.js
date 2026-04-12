@@ -111,34 +111,34 @@ class BorrowService {
 
     const update = this.extractBorrowData(payload);
 
+    const existingBorrow = await this.Borrow.findOne(filter);
+    if (!existingBorrow) return null;
+
+    const bookService = new BookService(MongoDB.client);
+
+    if (payload.TrangThai === "Đang mượn") {
+      const success = await bookService.reserveBook(existingBorrow.MaSach);
+
+      if (!success) {
+        throw new Error("Sách đã hết, không thể duyệt!");
+      }
+    }
+
+    if (payload.TrangThai === "Đã trả") {
+      const success = await bookService.returnBook(existingBorrow.MaSach);
+
+      if (!success) {
+        throw new Error("Lỗi khi trả sách!");
+      }
+    }
+
     const result = await this.Borrow.findOneAndUpdate(filter, { $set: update }, { returnDocument: "after" });
 
     const updatedBorrow = result.value;
     if (!updatedBorrow) return null;
 
-    const bookService = new BookService(MongoDB.client);
-
-    if (payload.TrangThai === "Đang mượn") {
-      await bookService.reserveBook(updatedBorrow.MaSach);
-    }
-
-    if (payload.TrangThai === "Đã trả") {
-      await bookService.returnBook(updatedBorrow.MaSach);
-    }
-
     const finalResult = await this.find({ _id: updatedBorrow._id });
     return finalResult[0] || null;
-  }
-
-  async delete(id) {
-    const result = await this.Borrow.findOneAndDelete({
-      _id: ObjectId.isValid(id) ? new ObjectId(id) : null,
-    });
-    if (result) {
-      const bookService = new BookService(MongoDB.client);
-      const book = await bookService.returnBook(result.MaSach);
-    }
-    return result;
   }
 
   async deleteAll() {

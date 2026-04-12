@@ -1,5 +1,12 @@
 <template>
   <HeaderAdmin />
+  <section class="reveal reveal-section">
+    <div class="container">
+      <div class="reveal__content reveal-content">
+        <h1 class="tittle">Admin Borrow</h1>
+      </div>
+    </div>
+  </section>
   <div class="m-auto" style="max-width: 1200px">
     <BookBorrowList :borrows="borrows" :role="currentUser?.role" @refresh="fetchAllBorrows">
       <template #actions="{ item }">

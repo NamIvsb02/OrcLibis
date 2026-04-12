@@ -2,6 +2,7 @@
   --primary-color: #7fb069;
   --second-color: #f4c95d;
   --accent-color: #2f6f57;
+  --orange-color: #f97316;
   --font-pacifico: "Pacifico", cursive;
 }
 
@@ -323,10 +324,6 @@
 
 /* LEFT - IMAGE */
 .book-image_detail {
-  width: 100%;
-  background: #f5f5f5;
-  padding: 20px;
-  border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -335,7 +332,7 @@
 .book-image_detail img {
   max-width: 350px;
   height: auto;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .book-info {
@@ -922,9 +919,10 @@ select {
 
 /* trạng thái */
 .status {
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 26px;
+  font-weight: 500;
+  font-size: 14px;
   display: inline-block;
 }
 
@@ -935,7 +933,17 @@ select {
 
 .status.Đãtrả {
   background: #d4edda;
+  color: #359430;
+}
+
+.status.Đãmượn {
+  background: #d4edda;
   color: #155724;
+}
+
+.status.Đãhủy {
+  background: #efa7a1;
+  color: #711717;
 }
 
 .status.Chờduyệt {
@@ -1067,4 +1075,32 @@ select {
 
 .borrow-btn-box {
   margin: auto;
+}
+
+/* REVEAL */
+.reveal {
+  position: relative;
+  background: url(../image/bg.png) center / cover no-repeat fixed;
+  height: 47vh;
+  text-align: center;
+}
+
+.reveal .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.reveal .tittle {
+  font-size: 40px;
+}
+
+.reveal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
 }

@@ -88,7 +88,7 @@ const routes = [
   {
     path: "/staff/publisher",
     name: "StaffPublisher",
-    component: () => import("@/views/AdminPublisher.vue"),
+    component: () => import("@/views/PublisherPage.vue"),
     meta: { title: "Publisher Management", ...staffMeta },
   },
   {

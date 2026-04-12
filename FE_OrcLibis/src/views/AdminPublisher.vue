@@ -5,6 +5,16 @@ import FooterComp from "../components/Footer.vue";
 
 <template>
   <HeaderAdmin />
-  <h1>Publisher</h1>
+  <section class="reveal reveal-section">
+    <div class="container">
+      <div class="reveal__content reveal-content">
+        <h1 class="tittle">Publisher</h1>
+      </div>
+    </div>
+  </section>
   <FooterComp />
 </template>
+
+<style>
+@import "../assets/css/book.css";
+</style>

@@ -90,6 +90,7 @@ const countByStatus = (status) => {
             <th>Ngày mượn</th>
             <th>Hạn trả</th>
             <th>Trạng thái</th>
+            <th v-if="isStaff">Người mượn</th>
             <th>Thao tác</th>
           </tr>
         </thead>
@@ -126,10 +127,11 @@ const countByStatus = (status) => {
                 <span class="overdue-badge">Quá hạn</span>
               </div>
             </td>
-
+            <td v-if="isStaff" class="text-muted">
+              {{ item.docgia_info?.HoTen || "Không rõ" }}
+            </td>
             <td>
               <div class="actions">
-                <!-- action mặc định -->
                 <slot name="actions" :item="item"></slot>
               </div>
             </td>

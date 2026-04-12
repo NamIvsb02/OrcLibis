@@ -6,6 +6,17 @@ import BookDetail from "../components/BookDetail.vue";
 
 <template>
   <HeaderAdmin />
+  <section class="reveal reveal-section">
+    <div class="container">
+      <div class="reveal__content reveal-content">
+        <h1 class="tittle">Book Detail</h1>
+      </div>
+    </div>
+  </section>
   <BookDetail />
   <FooterComp />
 </template>
+
+<style>
+@import "../assets/css/book.css";
+</style>

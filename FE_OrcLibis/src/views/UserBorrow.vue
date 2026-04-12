@@ -39,7 +39,13 @@ onMounted(fetchBorrows);
 
 <template>
   <HeaderUser />
-
+  <section class="reveal reveal-section">
+    <div class="container">
+      <div class="reveal__content reveal-content">
+        <h1 class="tittle">Borrow</h1>
+      </div>
+    </div>
+  </section>
   <div class="m-auto" style="max-width: 1200px">
     <BookBorrowList :borrows="bookBorrows" :role="currentUser?.role">
       <template #actions="{ item }">
