@@ -92,6 +92,12 @@ const routes = [
     meta: { title: "Publisher Management", ...staffMeta },
   },
   {
+    path: "/staff/reader",
+    name: "StaffReader",
+    component: () => import("@/views/ReaderView.vue"),
+    meta: { title: "Reader Management", ...staffMeta },
+  },
+  {
     path: "/staff/borrow",
     name: "StaffBorrow",
     component: () => import("@/views/AdminBorrow.vue"),

@@ -5,14 +5,13 @@ import * as yup from "yup";
 const emit = defineEmits(["submit"]);
 
 const schema = yup.object({
-  Username: yup.string().required("Please enter username"),
   Username: yup.string().min(8, "Username must be at least 8 characters").required("Please enter Username"),
+
   Password: yup.string().min(6, "Password must be at least 6 characters").required("Please enter password"),
-  ConfirmPassword: yup
-    .string()
-    .oneOf([yup.ref("Password")], "Passwords do not match")
-    .required("Please confirm your password"),
-  Phone: yup.string().required("Please enter phone number"),
+
+  Email: yup.string().email("Invalid email format").required("Please enter email"),
+
+  SoDienThoai: yup.string().required("Please enter phone number"),
 });
 
 const handleSubmit = (values) => {
@@ -49,28 +48,23 @@ const handleSubmit = (values) => {
         <ErrorMessage name="Password" class="text-red-300 text-sm mt-1" />
       </div>
 
-      <!-- Confirm Password -->
+      <!-- Email -->
       <div class="relative">
-        <Field
-          name="ConfirmPassword"
-          type="password"
-          placeholder="Confirm Password"
-          class="w-full px-4 pr-12 py-3 rounded-xl bg-white/30 placeholder-white/70 text-white focus:outline-none focus:ring-2 focus:ring-white"
-        />
-        <font-awesome-icon icon="lock" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70" />
-        <ErrorMessage name="ConfirmPassword" class="text-red-300 text-sm mt-1" />
+        <Field name="Email" type="email" placeholder="Email" class="w-full px-4 pr-12 py-3 rounded-xl bg-white/30 placeholder-white/70 text-white focus:outline-none focus:ring-2 focus:ring-white" />
+        <font-awesome-icon icon="envelope" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70" />
+        <ErrorMessage name="Email" class="text-red-300 text-sm mt-1" />
       </div>
 
       <!-- Phone -->
       <div class="relative">
         <Field
-          name="Phone"
+          name="SoDienThoai"
           type="text"
           placeholder="Phone Number"
           class="w-full px-4 pr-12 py-3 rounded-xl bg-white/30 placeholder-white/70 text-white focus:outline-none focus:ring-2 focus:ring-white"
         />
         <font-awesome-icon icon="phone" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70" />
-        <ErrorMessage name="Phone" class="text-red-300 text-sm mt-1" />
+        <ErrorMessage name="SoDienThoai" class="text-red-300 text-sm mt-1" />
       </div>
 
       <button type="submit" class="w-full bg-white text-black font-semibold py-3 rounded-xl hover:bg-purple-100 transition">Register</button>

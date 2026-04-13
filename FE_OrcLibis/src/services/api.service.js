@@ -12,17 +12,21 @@ export default (baseURL) => {
     baseURL,
     ...commonConfig,
   });
-  instance.interceptors.request.use(
-    (config) => {
-      const token = localStorage.getItem("token");
-      if (token) {
-        config.headers["Authorization"] = `Bearer ${token}`;
-      }
-      return config;
-    },
-    (error) => {
-      return Promise.reject(error);
+
+  instance.interceptors.request.use((config) => {
+    let user = null;
+
+    try {
+      user = JSON.parse(localStorage.getItem("user"));
+    } catch (e) {}
+
+    // ✅ chỉ add token khi KHÔNG phải public API
+    if (user?.token && !config.skipAuth) {
+      config.headers["Authorization"] = `Bearer ${user.token}`;
     }
-  );
+
+    return config;
+  });
+
   return instance;
 };

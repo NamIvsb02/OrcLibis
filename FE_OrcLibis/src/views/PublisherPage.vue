@@ -26,7 +26,7 @@
         </div>
 
         <div v-else-if="selected">
-          <PublisherDetails :publisher="selected" @save="updatePublisher" />
+          <PublisherDetails :publisher="selected" @save="updatePublisher" @delete="deletePublisher" />
         </div>
 
         <div v-else class="empty-state">
@@ -81,7 +81,7 @@ export default {
       }
 
       this.publishers = [...this.publishers]; // trigger reactivity
-      this.selected = null;
+      this.selected = data;
     },
 
     async createPublisher(data) {
@@ -100,6 +100,28 @@ export default {
       this.selected = null;
 
       this.publishers = await PublisherService.getAll();
+    },
+    async handleSave(data) {
+      if (this.showAddForm) {
+        await this.createPublisher(data);
+      } else {
+        await this.updatePublisher(data);
+      }
+    },
+
+    handleCancel() {
+      this.showAddForm = false;
+      this.selected = null;
+    },
+
+    async deletePublisher(id) {
+      await PublisherService.delete(id);
+
+      // xóa khỏi list (cách nhanh)
+      this.publishers = this.publishers.filter((p) => p._id !== id);
+
+      // reset UI
+      this.selected = null;
     },
   },
 };

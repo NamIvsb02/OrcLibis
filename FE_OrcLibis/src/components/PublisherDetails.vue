@@ -7,15 +7,15 @@
 
     <!-- CARD INFO -->
     <div class="details-card">
-      <h2 class="title">{{ publisher.TenNXB }}</h2>
-      <div class="publisher-id">ID: {{ publisher._id }}</div>
+      <h2 class="title" v-if="!isEditing">{{ publisher.TenNXB }}</h2>
+      <input v-else v-model="editablePublisher.TenNXB" class="form-control" />
     </div>
 
     <!-- ADDRESS -->
     <div class="details-box">
       <h4>ĐỊA CHỈ LIÊN HỆ</h4>
-      <h2 v-if="!isEditing">{{ publisher.TenNXB }}</h2>
-      <input v-else v-model="editablePublisher.TenNXB" class="form-control" />
+      <h2 v-if="!isEditing">{{ publisher.DiaChi }}</h2>
+      <input v-else v-model="editablePublisher.DiaChi" class="form-control" />
     </div>
 
     <!-- PHONE -->
@@ -26,14 +26,14 @@
     </div>
 
     <div class="details-actions">
-      <button v-if="!isEditing" class="btn" @click="startEdit">Sửa</button>
+      <button v-if="!isEditing && isStaff" class="btn" @click="startEdit">Sửa</button>
 
-      <template v-else>
+      <template v-if="isEditing && isStaff">
         <button class="btn btn-primary" @click="saveEdit">Lưu</button>
         <button class="btn btn-secondary" @click="cancelEdit">Hủy</button>
       </template>
 
-      <button class="btn btn-delete">🗑 Xóa</button>
+      <button v-if="isStaff" class="btn btn-delete" @click="deletePublisher">🗑 Xóa</button>
     </div>
   </div>
 </template>
@@ -49,10 +49,19 @@ export default {
     };
   },
 
+  watch: {
+    publisher: {
+      handler(newVal) {
+        this.editablePublisher = { ...newVal };
+      },
+      immediate: true,
+    },
+  },
+
   methods: {
     startEdit() {
       this.isEditing = true;
-      this.editablePublisher = { ...this.publisher }; // clone tránh sửa trực tiếp
+      this.editablePublisher = { ...this.publisher };
     },
 
     saveEdit() {
@@ -63,6 +72,17 @@ export default {
     cancelEdit() {
       this.isEditing = false;
     },
+
+    deletePublisher() {
+      if (confirm("Bạn có chắc muốn xóa NXB này?")) {
+        this.$emit("delete", this.publisher._id);
+      }
+    },
+  },
+
+  props: {
+    publisher: Object,
+    isStaff: Boolean,
   },
 };
 </script>

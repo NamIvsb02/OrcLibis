@@ -12,7 +12,7 @@ exports.create = async (req, res, next) => {
       ...req.body,
       image: req.file ? req.file.filename : null,
     };
-    const document = await bookService.create(req.body);
+    const document = await bookService.create(payload);
     return res.send(document);
   } catch (error) {
     return next(new ApiError(500, "An error occurred while creating the book"));

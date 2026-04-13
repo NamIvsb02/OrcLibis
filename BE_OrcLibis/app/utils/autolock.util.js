@@ -1,13 +1,13 @@
 const BorrowService = require("../services/borrow.service");
 const ReaderService = require("../services/reader.service");
 const MongoDB = require("../utils/mongodb.util");
+const { sendOverdueEmail } = require("./mail.util");
 
 async function autoLockOverdueReaders() {
   try {
     const borrowService = new BorrowService(MongoDB.client);
     const readerService = new ReaderService(MongoDB.client);
 
-    // 1️⃣ Lấy danh sách phiếu quá hạn
     const overdueList = await borrowService.findOverdue();
 
     if (overdueList.length === 0) {
@@ -17,7 +17,6 @@ async function autoLockOverdueReaders() {
 
     const today = new Date();
 
-    // 2️⃣ Cập nhật trạng thái phiếu thành "Quá hạn"
     await borrowService.Borrow.updateMany(
       {
         NgayTra: { $lt: today },
@@ -29,9 +28,19 @@ async function autoLockOverdueReaders() {
     // 3️⃣ Lấy danh sách độc giả duy nhất
     const uniqueReaders = [...new Set(overdueList.map((r) => r.MaDocGia.toString()))];
 
-    // 4️⃣ Khóa từng độc giả
     for (const id of uniqueReaders) {
+      const reader = await readerService.findById(id);
+
+      // ❗ nếu đã bị lock rồi thì bỏ qua (không gửi lại mail)
+      if (reader?.TrangThaiThe === "locked") continue;
+
+      // 1. Lock
       await readerService.lock(id);
+
+      // 2. Gửi mail (nếu có email)
+      if (reader?.Email) {
+        await sendOverdueEmail(reader.Email, reader.HoTen);
+      }
     }
 
     console.log(`AutoLock: ${uniqueReaders.length} reader(s) locked.`);
@@ -42,6 +51,11 @@ async function autoLockOverdueReaders() {
 
 function startAutoLock() {
   autoLockOverdueReaders();
+
+  // setInterval(() => {
+  //   console.log("⏱ AutoLock running...");
+  //   autoLockOverdueReaders();
+  // }, 60 * 1000);
 }
 
 module.exports = startAutoLock;

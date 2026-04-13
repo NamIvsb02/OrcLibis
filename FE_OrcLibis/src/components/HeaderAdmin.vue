@@ -94,6 +94,13 @@
               <span>Publishers</span>
             </router-link>
           </li>
+
+          <li>
+            <router-link to="/staff/reader" class="nav__list-item">
+              <font-awesome-icon icon="building" />
+              <span>Reader</span>
+            </router-link>
+          </li>
         </ul>
       </nav>
     </div>

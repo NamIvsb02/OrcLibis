@@ -46,6 +46,17 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label>Categories</label>
+
+            <div class="checkbox-group">
+              <label v-for="tl in categoryList" :key="tl._id" class="checkbox-item">
+                <input type="checkbox" :value="tl._id" v-model="initialBook.MaTheLoai" />
+                {{ tl.TenTheLoai }}
+              </label>
+            </div>
+          </div>
+
           <div class="form-row three-cols">
             <div class="form-group">
               <label>Quantity</label>
@@ -75,6 +86,7 @@
 import { Form, Field, ErrorMessage } from "vee-validate";
 import * as yup from "yup";
 import PublisherService from "../services/publisher.service";
+import categoryService from "../services/category.service";
 import BookService from "../services/book.service";
 
 export default {
@@ -98,6 +110,7 @@ export default {
     return {
       bookFormSchema,
       publishers: [],
+      categoryList: [],
 
       initialBook: {
         TenSach: "",
@@ -107,12 +120,14 @@ export default {
         SoQuyen: 0,
         image: "",
         rate: 0,
+        MaTheLoai: [],
       },
     };
   },
 
   mounted() {
     this.getAllPublishers();
+    this.getAllCategory();
   },
 
   methods: {
@@ -121,6 +136,14 @@ export default {
         this.publishers = await PublisherService.getAll();
       } catch (error) {
         console.log("get error NXB:", error);
+      }
+    },
+
+    async getAllCategory() {
+      try {
+        this.categoryList = await categoryService.getAll();
+      } catch (error) {
+        console.log("get error Category:", error);
       }
     },
 
@@ -164,6 +187,7 @@ export default {
         const book = {
           ...values,
           image: this.initialBook.image,
+          MaTheLoai: this.initialBook.MaTheLoai,
         };
 
         await BookService.create(book);

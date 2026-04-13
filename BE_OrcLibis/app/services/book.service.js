@@ -11,6 +11,7 @@ class BookService {
       SoQuyen: payload.SoQuyen,
       NamXuatBan: payload.NamXuatBan,
       MaNXB: ObjectId.isValid(payload.MaNXB) ? new ObjectId(payload.MaNXB) : null,
+      MaTheLoai: Array.isArray(payload.MaTheLoai) ? payload.MaTheLoai.filter((id) => ObjectId.isValid(id)).map((id) => new ObjectId(id)) : [],
       TacGia: payload.TacGia,
       image: payload.image,
       rate: payload.rate,
@@ -45,6 +46,14 @@ class BookService {
           localField: "MaNXB",
           foreignField: "_id",
           as: "nxb_info",
+        },
+      },
+      {
+        $lookup: {
+          from: "Category",
+          localField: "MaTheLoai",
+          foreignField: "_id",
+          as: "theloai_info",
         },
       },
 

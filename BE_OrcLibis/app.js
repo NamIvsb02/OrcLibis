@@ -4,6 +4,7 @@ const cors = require("cors");
 const path = require("path");
 const ApiError = require("./app/api-error");
 const mainRouter = require("./app/routes/index.route");
+const categoryRouter = require("./app/routes/category.route");
 const app = express();
 const buildPath = path.join(__dirname, "public", "dist");
 
@@ -13,6 +14,7 @@ app.use(express.static(buildPath));
 
 app.use("/api/upload", express.static("app/uploads"));
 app.use("/api/", mainRouter);
+app.use("/api/category", categoryRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "Welcome back, Doctor" });

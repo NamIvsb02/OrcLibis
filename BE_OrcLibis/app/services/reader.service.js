@@ -12,6 +12,7 @@ class ReaderService {
       HoTen: payload.HoTen,
       DiaChi: payload.DiaChi,
       SoDienThoai: payload.SoDienThoai,
+      Email: payload.Email,
       TrangThaiThe: payload.TrangThaiThe || "active",
     };
     Object.keys(reader).forEach((key) => reader[key] === undefined && delete reader[key]);

@@ -5,6 +5,8 @@ const BookService = require("../services/book.service");
 class BorrowService {
   constructor(client) {
     this.Borrow = client.db().collection("TheoDoiMuonSach");
+
+    this.DocGia = client.db().collection("DocGia");
   }
 
   extractBorrowData(payload) {
@@ -36,6 +38,18 @@ class BorrowService {
   async create(payload) {
     const borrowData = this.extractBorrowData(payload);
 
+    const docGia = await this.DocGia.findOne({
+      _id: borrowData.MaDocGia,
+    });
+
+    if (!docGia) {
+      throw new Error("Độc giả không tồn tại");
+    }
+
+    if (docGia.TrangThaiThe !== "active") {
+      throw new Error("Tài khoản đã bị khóa, không thể mượn sách!");
+    }
+
     borrowData.TrangThai = "Chờ duyệt";
 
     const result = await this.Borrow.insertOne(borrowData);
@@ -45,18 +59,15 @@ class BorrowService {
 
   async find(filter) {
     const cursor = await this.Borrow.aggregate([
-      // 1. Lọc dữ liệu theo điều kiện đầu vào
       {
         $match: filter,
       },
-
-      // --- Lấy thông tin Độc Giả ---
       {
         $lookup: {
-          from: "DocGia", // Tên collection Độc giả trong DB
-          localField: "MaDocGia", // Khóa ngoại trong TheoDoiMuonSach
-          foreignField: "_id", // Khóa chính bên doc_gia
-          as: "docgia_info", // Tên field chứa kết quả
+          from: "DocGia",
+          localField: "MaDocGia",
+          foreignField: "_id",
+          as: "docgia_info",
         },
       },
       {
@@ -65,11 +76,9 @@ class BorrowService {
           preserveNullAndEmptyArrays: true,
         },
       },
-
-      // --- Lấy thông tin Sách ---
       {
         $lookup: {
-          from: "Sach", // Tên collection Sách trong DB
+          from: "Sach",
           localField: "MaSach",
           foreignField: "_id",
           as: "sach_info",
