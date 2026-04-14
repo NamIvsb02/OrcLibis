@@ -56,6 +56,12 @@ const routes = [
     meta: { title: "Publisher" },
   },
   {
+    path: "/profile/:id",
+    name: "Profile",
+    component: () => import("@/views/UserProfile.vue"),
+    meta: { title: "Profile" },
+  },
+  {
     path: "/staff/home",
     name: "AdminHome",
     component: () => import("@/views/AdminHome.vue"),
@@ -102,6 +108,12 @@ const routes = [
     name: "StaffBorrow",
     component: () => import("@/views/AdminBorrow.vue"),
     meta: { title: "Borrow Management", ...staffMeta },
+  },
+  {
+    path: "/staff/profile/:id",
+    name: "StaffProfile",
+    component: () => import("@/views/AdminProfile.vue"),
+    meta: { title: "Profile Management", ...staffMeta },
   },
   {
     path: "/:pathMatch(.*)*",

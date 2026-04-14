@@ -15,11 +15,13 @@ const handleLogin = async (data) => {
       return;
     }
 
-    // Lưu token
-    localStorage.setItem("token", result.token);
+    if (result.user && result.token) {
+      const userData = {
+        ...result.user,
+        token: result.token,
+      };
 
-    if (result.user) {
-      localStorage.setItem("user", JSON.stringify(result.user));
+      localStorage.setItem("user", JSON.stringify(userData));
     }
 
     // Chuyển trang sau login

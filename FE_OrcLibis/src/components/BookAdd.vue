@@ -49,11 +49,22 @@
           <div class="form-group">
             <label>Categories</label>
 
-            <div class="checkbox-group">
-              <label v-for="tl in categoryList" :key="tl._id" class="checkbox-item">
-                <input type="checkbox" :value="tl._id" v-model="initialBook.MaTheLoai" />
-                {{ tl.TenTheLoai }}
-              </label>
+            <div class="category-box">
+              <!-- SELECT -->
+              <select @change="addCategory($event)" class="category-select">
+                <option value="">-- Chọn thể loại --</option>
+                <option v-for="tl in categoryList" :key="tl._id" :value="tl._id">
+                  {{ tl.TenTheLoai }}
+                </option>
+              </select>
+
+              <!-- TAG ĐÃ CHỌN -->
+              <div class="selected-categories">
+                <span v-for="id in initialBook.MaTheLoai" :key="id" class="category-tag">
+                  {{ getCategoryName(id) }}
+                  <button type="button" @click="removeCategory(id)"><font-awesome-icon icon="xmark" /></button>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -104,7 +115,10 @@ export default {
 
       SoQuyen: yup.number().typeError("Quantity must be a number").required("Quantity is required").integer("Quantity must be an integer").min(0, "Quantity cannot be negative"),
 
-      rate: yup.number().typeError("Rating must be a number").min(0, "Rating must be at least 0").max(5, "Rating must be at most 5").required("Rating is required"),
+      rate: yup
+        .number()
+        .transform((val) => (isNaN(val) ? undefined : val))
+        .required(),
     });
 
     return {
@@ -190,6 +204,8 @@ export default {
           MaTheLoai: this.initialBook.MaTheLoai,
         };
 
+        console.log("BOOK gửi đi:", book);
+
         await BookService.create(book);
         alert("Thêm sách thành công");
         this.$router.push("/staff/book");
@@ -197,6 +213,26 @@ export default {
         console.log("Lỗi thêm sách:", error);
         alert("Lỗi khi thêm sách");
       }
+    },
+
+    getCategoryName(id) {
+      const found = this.categoryList.find((c) => c._id === id);
+      return found ? found.TenTheLoai : "";
+    },
+
+    removeCategory(id) {
+      this.initialBook.MaTheLoai = this.initialBook.MaTheLoai.filter((item) => item !== id);
+    },
+
+    addCategory(event) {
+      const id = event.target.value;
+      if (!id) return;
+
+      if (!this.initialBook.MaTheLoai.includes(id)) {
+        this.initialBook.MaTheLoai.push(id);
+      }
+
+      event.target.value = ""; // reset select
     },
   },
 };

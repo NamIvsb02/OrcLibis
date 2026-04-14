@@ -2,7 +2,7 @@
   <HeaderAdmin />
 
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
         <h1 class="tittle">Reader</h1>
       </div>

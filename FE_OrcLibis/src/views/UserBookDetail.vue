@@ -7,7 +7,7 @@ import HeaderUser from "../components/HeaderUser.vue";
 <template>
   <HeaderUser />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
         <h1 class="tittle">Book Detail</h1>
       </div>

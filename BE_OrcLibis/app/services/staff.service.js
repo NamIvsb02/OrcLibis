@@ -11,6 +11,7 @@ class StaffService {
       HoTenNV: payload.HoTenNV,
       Password: payload.Password,
       DiaChi: payload.DiaChi,
+      Email: payload.Email,
       SoDienThoai: payload.SoDienThoai,
     };
 

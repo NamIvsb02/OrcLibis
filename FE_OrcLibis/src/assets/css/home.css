@@ -346,20 +346,20 @@ li {
 }
 
 /* reveal */
-.reveal {
+.reveal_home {
   background: url(../image/bg.png) center / cover no-repeat fixed;
   height: 90vh;
   text-align: center;
 }
 
-.reveal .container {
+.reveal_home .container {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
 }
 
-.reveal .tittle {
+.reveal_home .tittle {
   font-size: 40px;
 }
 

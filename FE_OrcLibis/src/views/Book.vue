@@ -7,7 +7,7 @@ import BookList from "../components/BookList.vue";
 <template>
   <HeaderUser />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content">
         <h1 class="tittle">Book</h1>
       </div>

@@ -10,7 +10,7 @@ exports.create = async (req, res, next) => {
     const bookService = new BookService(MongoDB.client);
     const payload = {
       ...req.body,
-      image: req.file ? req.file.filename : null,
+      image: req.body.image,
     };
     const document = await bookService.create(payload);
     return res.send(document);

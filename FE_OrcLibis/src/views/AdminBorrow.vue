@@ -1,9 +1,9 @@
 <template>
   <HeaderAdmin />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
-        <h1 class="tittle">Admin Borrow</h1>
+        <h1 class="tittle">Book Detail</h1>
       </div>
     </div>
   </section>
@@ -36,7 +36,6 @@ import BookBorrowList from "../components/BorrowList.vue";
 import FooterComp from "../components/Footer.vue";
 import HeaderAdmin from "../components/HeaderAdmin.vue";
 import BookBorrowService from "../services/borrow.service";
-import { getUserData } from "../utils/auth.utils";
 
 export default {
   components: { BookBorrowList, HeaderAdmin, FooterComp },

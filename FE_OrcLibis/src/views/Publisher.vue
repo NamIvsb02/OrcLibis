@@ -1,7 +1,7 @@
 <template>
   <HeaderUser />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
         <h1 class="tittle">Publisher</h1>
       </div>
@@ -14,7 +14,6 @@
       <div class="publisher-left">
         <div class="publisher-header">
           <h4 class="title">Danh sách NXB</h4>
-          <!-- ❌ USER: không có nút thêm -->
         </div>
 
         <PublisherList :publishers="publishers" @select-publisher="selected = $event" />

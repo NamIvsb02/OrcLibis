@@ -7,7 +7,7 @@ class categoryService {
 
   extractData(payload) {
     const data = {
-      Tencategory: payload.Tencategory,
+      TenTheLoai: payload.TenTheLoai,
     };
 
     Object.keys(data).forEach((key) => data[key] === undefined && delete data[key]);

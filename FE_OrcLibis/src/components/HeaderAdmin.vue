@@ -46,13 +46,17 @@
               <font-awesome-icon v-else icon="user" class="text-white" />
             </div>
 
-            <span class="username">Admin</span>
+            <span class="username">{{ Username }}</span>
             <font-awesome-icon icon="chevron-down" class="arrow-down text-white" :class="{ rotate: showMenu }" @click="toggleMenu" />
           </div>
 
           <!-- DROPDOWN -->
           <transition name="dropdown">
             <div v-if="showMenu" class="user-dropdown">
+              <button class="dropdown-item" @click="goProfile">
+                <font-awesome-icon icon="user" />
+                Profile
+              </button>
               <button class="dropdown-item" @click="logout">
                 <font-awesome-icon icon="right-from-bracket" />
                 Logout
@@ -123,12 +127,16 @@ export default {
       avatar: avatarImg,
       isLogin: false,
       showMenu: false,
+      Username: "Admin",
     };
   },
 
   mounted() {
     const user = JSON.parse(localStorage.getItem("user"));
-    if (user?.token) this.isLogin = true;
+    if (user?.token) {
+      this.isLogin = true;
+      this.Username = user.Username || "Admin";
+    }
   },
 
   methods: {
@@ -137,12 +145,19 @@ export default {
     },
 
     logout() {
-      localStorage.removeItem("user");
+      localStorage.clear();
       location.reload();
     },
 
     toggleMenu() {
       this.showMenu = !this.showMenu;
+    },
+
+    goProfile() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user?._id) return;
+
+      this.$router.push(`/staff/profile/${user._id}`);
     },
   },
 };

@@ -7,9 +7,9 @@ import AdminBookList from "../components/AdminBookList.vue";
 <template>
   <HeaderAdmin />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
-        <h1 class="tittle">We Love Books</h1>
+        <h1 class="tittle">Admin Book</h1>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 <template>
   <HeaderAdmin />
   <section class="reveal reveal-section">
-    <div class="container">
+    <div class="container_reveal">
       <div class="reveal__content reveal-content">
         <h1 class="tittle">Publisher</h1>
       </div>
@@ -22,11 +22,11 @@
       <!-- RIGHT -->
       <div class="publisher-right">
         <div v-if="showAddForm">
-          <PublisherEditForm :publisher="newPublisher" @save-changes="handleSave" @cancel-edit="handleCancel" />
+          <PublisherEditForm :publisher="newPublisher" :isStaff="isStaff" @save-changes="handleSave" @cancel-edit="handleCancel" />
         </div>
 
         <div v-else-if="selected">
-          <PublisherDetails :publisher="selected" @save="updatePublisher" @delete="deletePublisher" />
+          <PublisherDetails :publisher="selected" :isStaff="isStaff" @save="updatePublisher" @delete="deletePublisher" />
         </div>
 
         <div v-else class="empty-state">
@@ -73,19 +73,31 @@ export default {
 
   methods: {
     async updatePublisher(data) {
-      await PublisherService.update(data._id, data);
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      await PublisherService.api.put(`/${data._id}`, data, {
+        headers: {
+          Authorization: `Bearer ${user.token}`,
+        },
+      });
 
       const index = this.publishers.findIndex((p) => p._id === data._id);
       if (index !== -1) {
         this.publishers[index] = data;
       }
 
-      this.publishers = [...this.publishers]; // trigger reactivity
+      this.publishers = [...this.publishers];
       this.selected = data;
     },
 
     async createPublisher(data) {
-      await PublisherService.create(data);
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      await PublisherService.api.post(`/`, data, {
+        headers: {
+          Authorization: `Bearer ${user.token}`,
+        },
+      });
 
       alert("Thêm thành công!");
 
@@ -97,10 +109,9 @@ export default {
         SDT: "",
       };
 
-      this.selected = null;
-
       this.publishers = await PublisherService.getAll();
     },
+
     async handleSave(data) {
       if (this.showAddForm) {
         await this.createPublisher(data);
@@ -115,13 +126,23 @@ export default {
     },
 
     async deletePublisher(id) {
-      await PublisherService.delete(id);
+      const user = JSON.parse(localStorage.getItem("user"));
 
-      // xóa khỏi list (cách nhanh)
+      await PublisherService.api.delete(`/${id}`, {
+        headers: {
+          Authorization: `Bearer ${user.token}`,
+        },
+      });
+
       this.publishers = this.publishers.filter((p) => p._id !== id);
-
-      // reset UI
       this.selected = null;
+    },
+  },
+
+  computed: {
+    isStaff() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      return user?.role === "staff";
     },
   },
 };

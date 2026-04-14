@@ -39,7 +39,7 @@
       </section>
 
       <!-- REVEAL -->
-      <section class="reveal">
+      <section class="reveal_home">
         <div class="container">
           <div class="reveal__content">
             <h1 class="tittle">We Love Books</h1>

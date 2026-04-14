@@ -16,6 +16,8 @@ const handleLogin = async (data) => {
     }
 
     const user = {
+      _id: result.user._id,
+      Username: result.user.Username,
       token: result.token,
       role: "staff",
     };

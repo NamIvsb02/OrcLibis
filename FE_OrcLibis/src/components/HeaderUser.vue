@@ -64,6 +64,12 @@
           <!-- DROPDOWN -->
           <transition name="dropdown">
             <div v-if="showMenu" class="user-dropdown">
+              <!-- PROFILE -->
+              <button v-if="isLogin" class="dropdown-item" @click="goProfile">
+                <font-awesome-icon icon="user" />
+                Profile
+              </button>
+
               <!-- LOGIN -->
               <button v-if="!isLogin" class="dropdown-item" @click="goLogin">
                 <font-awesome-icon icon="right-to-bracket" />
@@ -153,10 +159,8 @@ export default {
     },
 
     logout() {
-      localStorage.removeItem("token");
       localStorage.removeItem("user");
       location.reload();
-      // this.$router.push("/login");
     },
 
     toggleMenu() {
@@ -165,6 +169,13 @@ export default {
 
     goLogin() {
       this.$router.push("/login");
+    },
+
+    goProfile() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user?._id) return;
+
+      this.$router.push(`/profile/${user._id}`);
     },
   },
 };

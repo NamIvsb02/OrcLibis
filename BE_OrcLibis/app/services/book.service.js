@@ -11,10 +11,10 @@ class BookService {
       SoQuyen: payload.SoQuyen,
       NamXuatBan: payload.NamXuatBan,
       MaNXB: ObjectId.isValid(payload.MaNXB) ? new ObjectId(payload.MaNXB) : null,
-      MaTheLoai: Array.isArray(payload.MaTheLoai) ? payload.MaTheLoai.filter((id) => ObjectId.isValid(id)).map((id) => new ObjectId(id)) : [],
       TacGia: payload.TacGia,
       image: payload.image,
       rate: payload.rate,
+      MaTheLoai: Array.isArray(payload.MaTheLoai) ? payload.MaTheLoai.filter((id) => ObjectId.isValid(id)).map((id) => new ObjectId(id)) : [],
     };
     // remove undefined fields
     Object.keys(book).forEach((key) => book[key] === undefined && delete book[key]);
@@ -23,14 +23,9 @@ class BookService {
 
   async create(payload) {
     const book = this.extractBookData(payload);
-    const result = await this.Book.findOneAndUpdate(
-      book,
-      { $set: {} },
-      {
-        returnDocument: "after",
-        upsert: true,
-      },
-    );
+
+    const result = await this.Book.insertOne(book);
+
     return result;
   }
 

@@ -31,6 +31,7 @@ import {
   faBars,
   faStar,
   faEye,
+  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Brand icons
@@ -69,6 +70,7 @@ library.add(
   faStar,
   farStar,
   faEye,
+  faXmark,
 );
 
 const app = createApp(App);
