@@ -139,7 +139,7 @@ const handleAddCart = () => {
 
 <template>
   <div>
-    <BorrowForm v-if="showBorrowForm" :book="book" @close="showBorrowForm = false" @confirm="confirmBorrow" />
+    <BorrowForm v-if="showBorrowForm && book._id" :book="book" @close="showBorrowForm = false" @confirm="confirmBorrow" />
 
     <!-- BOOK DETAIL -->
     <div v-if="book._id" class="book-detail">

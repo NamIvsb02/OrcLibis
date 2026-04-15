@@ -10,11 +10,11 @@
 
         <div class="slider__dra">
           <div class="slider__content">
-            <h4 class="tittle">We specialize in Knowledge</h4>
-            <h3 class="slider__content-slo">Sharing Books & Inspiring Minds</h3>
+            <h4 class="tittle">Chúng tôi chuyên về tri thức</h4>
+            <h3 class="slider__content-slo">Chia sẻ sách & Truyền cảm hứng</h3>
           </div>
 
-          <button class="button">Let's start</button>
+          <button class="button">Bắt đầu ngay</button>
         </div>
       </section>
 
@@ -22,7 +22,7 @@
       <section class="success">
         <div class="container">
           <div class="success__tittle-box">
-            <h2 class="tittle success__tittle">Featured Publishers of the Month</h2>
+            <h2 class="tittle success__tittle">Nhà xuất bản nổi bật trong tháng</h2>
           </div>
 
           <div class="success-list">
@@ -42,10 +42,10 @@
       <section class="reveal_home">
         <div class="container">
           <div class="reveal__content">
-            <h1 class="tittle">We Love Books</h1>
-            <p class="reveal__sub">A Place For Every Reader</p>
-            <p class="reveal__desc">Your next favorite book is waiting for you.</p>
-            <button class="button reveal__button">Explore Books</button>
+            <h1 class="tittle">Chúng tôi yêu sách</h1>
+            <p class="reveal__sub">Nơi dành cho mọi độc giả</p>
+            <p class="reveal__desc">Cuốn sách yêu thích tiếp theo của bạn đang chờ bạn.</p>
+            <button class="button reveal__button">Khám phá sách</button>
           </div>
         </div>
       </section>
@@ -81,7 +81,7 @@
       <section class="faq">
         <div class="container">
           <div class="faq__content">
-            <h1 class="faq__tittle">Frequently Asked Questions</h1>
+            <h1 class="faq__tittle">Câu hỏi thường gặp</h1>
 
             <ul class="faq__list">
               <li class="faq__item" v-for="(faq, index) in faqs" :key="faq.q">
@@ -98,7 +98,6 @@
         </div>
       </section>
     </main>
-    <!-- FOOTER -->
   </div>
   <FooterComp />
 </template>
@@ -123,60 +122,60 @@ export default {
         {
           name: "Jensen Ackles",
           img: new URL("../assets/image/soldier.jpg", import.meta.url).href,
-          desc: "One of the world’s largest publishers, known for best-selling fiction and non-fiction.",
+          desc: "Một trong những nhà xuất bản lớn nhất thế giới, nổi tiếng với sách bán chạy.",
         },
         {
           name: "Antony Starr",
           img: new URL("../assets/image/antony.jpg", import.meta.url).href,
-          desc: "Famous for publishing award-winning literature and global bestsellers.",
+          desc: "Nổi tiếng với các tác phẩm đạt giải thưởng và bán chạy toàn cầu.",
         },
         {
           name: "J.K Rowling",
           img: new URL("../assets/image/rowling.jpg", import.meta.url).href,
-          desc: "A leading publisher delivering high-quality books across many genres.",
+          desc: "Nhà xuất bản hàng đầu cung cấp sách chất lượng cao nhiều thể loại.",
         },
       ],
 
       packs: [
         {
           title: "Atomic Habits",
-          price: "New Arrival",
-          img: new URL("../assets/image/bg.png", import.meta.url).href,
-          items: ["Author: James Clear", "Category: Self Development", "Rating: 4.8 / 5", "Pages: 320"],
+          price: "Sách mới",
+          img: new URL("../assets/image/phonghy.jpg", import.meta.url).href,
+          items: ["Tác giả: James Clear", "Thể loại: Fantasy", "Đánh giá: 5 / 5", "Số trang: 320"],
         },
         {
           title: "The Psychology of Money",
-          price: "Popular Book",
-          img: new URL("../assets/image/bg.png", import.meta.url).href,
-          items: ["Author: Morgan Housel", "Category: Finance", "Rating: 4.7 / 5", "Pages: 256"],
+          price: "Sách phổ biến",
+          img: new URL("../assets/image/psychomonney.jpg", import.meta.url).href,
+          items: ["Tác giả: Morgan Housel", "Thể loại: Finance", "Đánh giá: 4 / 5", "Số trang: 256"],
         },
         {
-          title: "Clean Code",
-          price: "Recommended",
-          img: new URL("../assets/image/bg.png", import.meta.url).href,
-          items: ["Author: Robert C. Martin", "Category: Programming", "Rating: 4.9 / 5", "Pages: 464"],
+          title: "Mộ Lan Chi Ảnh",
+          price: "Đề xuất",
+          img: new URL("../assets/image/pntt3.jpg", import.meta.url).href,
+          items: ["Tác giả: Robert C. Martin", "Thể loại: Cultivation", "Đánh giá: 4 / 5", "Số trang: 464"],
         },
       ],
 
       faqs: [
         {
-          q: "How can I borrow a book from the library?",
-          a: "You can browse books and request to borrow them.",
+          q: "Làm thế nào để mượn sách?",
+          a: "Bạn có thể duyệt sách và gửi yêu cầu mượn.",
           open: false,
         },
         {
-          q: "How long can I keep a borrowed book?",
-          a: "Most books can be borrowed for 2 weeks.",
+          q: "Tôi có thể giữ sách bao lâu?",
+          a: "Thông thường là 2 tuần.",
           open: false,
         },
         {
-          q: "Can I reserve a book?",
-          a: "Yes, you will be notified when it becomes available.",
+          q: "Tôi có thể đặt trước sách không?",
+          a: "Có, bạn sẽ được thông báo khi sách có sẵn.",
           open: false,
         },
         {
-          q: "What happens if I return a book late?",
-          a: "Late returns may result in a small fine.",
+          q: "Nếu trả sách trễ thì sao?",
+          a: "Có thể bị phạt một khoản phí nhỏ.",
           open: false,
         },
       ],

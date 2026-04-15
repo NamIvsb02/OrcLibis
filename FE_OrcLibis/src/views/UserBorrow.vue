@@ -8,12 +8,18 @@ import { ref, onMounted } from "vue";
 const normalize = (s) => s?.trim().toLowerCase();
 
 const bookBorrows = ref([]);
-const currentUser = getUserData();
+const currentUser = JSON.parse(localStorage.getItem("user") || "null");
 
 const fetchBorrows = async () => {
   try {
     const all = await BookBorrowService.getAll();
-    bookBorrows.value = all.filter((b) => String(b.MaDocGia) === String(currentUser._id));
+
+    if (!currentUser?._id) {
+      console.error("User không tồn tại");
+      return;
+    }
+
+    bookBorrows.value = all.filter((b) => b && b.MaDocGia && String(b.MaDocGia) === String(currentUser._id));
   } catch (error) {
     console.error(error);
   }

@@ -94,28 +94,28 @@
           <li>
             <router-link to="/" class="nav__list-item">
               <font-awesome-icon icon="compass" />
-              <span>Discover</span>
+              <span>Trưng Bày</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/book" class="nav__list-item">
               <font-awesome-icon icon="book-open" />
-              <span>Books</span>
+              <span>Sách</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/borrow" class="nav__list-item">
               <font-awesome-icon icon="hand-holding" />
-              <span>Borrow Books</span>
+              <span>Mượn Sách</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/publisher" class="nav__list-item">
               <font-awesome-icon icon="building" />
-              <span>Publishers</span>
+              <span>Nhà Phát Hành</span>
             </router-link>
           </li>
         </ul>

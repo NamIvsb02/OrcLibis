@@ -35,7 +35,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // Brand icons
-import { faFacebook, faTwitter, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faFacebook, faYoutube, faGoogle, faGithub, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 
 // Vue component
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
@@ -58,8 +58,8 @@ library.add(
   faHeart,
   faCartShopping,
   faFacebook,
-  faTwitter,
   faYoutube,
+  faGoogle,
   faHouse,
   faClock,
   faChevronDown,
@@ -71,6 +71,8 @@ library.add(
   farStar,
   faEye,
   faXmark,
+  faGithub,
+  faXTwitter,
 );
 
 const app = createApp(App);

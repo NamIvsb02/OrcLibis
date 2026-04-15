@@ -2,16 +2,15 @@
 import { ref, computed } from "vue";
 import * as yup from "yup";
 import { Form, Field, ErrorMessage } from "vee-validate";
-import { getUserData } from "../utils/auth.utils";
 
 // Lấy book từ props
-const { book } = defineProps({
+const props = defineProps({
   book: { type: Object, required: true },
 });
 
 const emit = defineEmits(["close", "confirm"]);
 
-const currentUser = getUserData();
+const currentUser = JSON.parse(localStorage.getItem("user")) || {};
 
 // Ngày mượn
 const borrowData = ref({
@@ -43,12 +42,28 @@ const calculatedReturnDateRaw = computed(() => {
 
 // Submit form
 const submitBorrow = () => {
-  if (!book) return; // phòng trường hợp chưa load
+  // check book
+  if (!props.book || !props.book._id) {
+    alert("Không tìm thấy sách!");
+    return;
+  }
+
+  // check user
+  if (!currentUser || !currentUser._id) {
+    alert("Bạn chưa đăng nhập!");
+    return;
+  }
+
+  // check ngày trả
+  if (!calculatedReturnDateRaw.value) {
+    alert("Ngày trả không hợp lệ!");
+    return;
+  }
 
   const muonDate = new Date();
 
   const payload = {
-    MaSach: book._id,
+    MaSach: props.book._id,
     MaDocGia: currentUser._id,
     NgayMuon: muonDate,
     NgayTra: calculatedReturnDateRaw.value,
@@ -63,7 +78,7 @@ const submitBorrow = () => {
 <template>
   <div class="borrow-form-backdrop">
     <div class="borrow-form-content">
-      <h3 class="borrow-header">Mượn sách: {{ book.TenSach }}</h3>
+      <h3 class="borrow-header">Mượn sách: {{ props.book.TenSach }}</h3>
 
       <Form @submit="submitBorrow" :validation-schema="schema">
         <div class="form-group">

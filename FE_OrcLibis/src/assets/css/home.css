@@ -60,7 +60,7 @@ li {
 
 .tittle {
   font-weight: 400;
-  font-size: 28px;
+  font-size: 40px;
   font-family: var(--font-pacifico);
   color: var(--second-color);
 }
@@ -360,7 +360,7 @@ li {
 }
 
 .reveal_home .tittle {
-  font-size: 40px;
+  font-size: 50px;
 }
 
 .reveal__sub {
@@ -371,7 +371,7 @@ li {
 
 .reveal__desc {
   color: #fff;
-  font-size: 20px;
+  font-size: 30px;
   margin: 20px 0;
 }
 

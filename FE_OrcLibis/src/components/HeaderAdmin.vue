@@ -74,35 +74,35 @@
           <li>
             <router-link to="/staff/home" class="nav__list-item">
               <font-awesome-icon icon="compass" />
-              <span>Discover</span>
+              <span>Trang chủ</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/staff/book" class="nav__list-item">
               <font-awesome-icon icon="book-open" />
-              <span>Books</span>
+              <span>Sách</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/staff/borrow" class="nav__list-item">
               <font-awesome-icon icon="hand-holding" />
-              <span>Borrow Books</span>
+              <span>Mượn sách</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/staff/publisher" class="nav__list-item">
               <font-awesome-icon icon="building" />
-              <span>Publishers</span>
+              <span>Nhà Phát Hành</span>
             </router-link>
           </li>
 
           <li>
             <router-link to="/staff/reader" class="nav__list-item">
               <font-awesome-icon icon="building" />
-              <span>Reader</span>
+              <span>Độc giả</span>
             </router-link>
           </li>
         </ul>

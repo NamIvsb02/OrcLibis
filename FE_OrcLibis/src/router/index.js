@@ -64,7 +64,7 @@ const routes = [
   {
     path: "/staff/home",
     name: "AdminHome",
-    component: () => import("@/views/AdminHome.vue"),
+    component: () => import("@/views/AdminDashboard.vue"),
     meta: { title: "Welcome back doctor", ...staffMeta },
   },
   {
