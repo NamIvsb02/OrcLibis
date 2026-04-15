@@ -5,55 +5,32 @@ import BookService from "../services/book.service";
 import BorrowService from "../services/borrow.service";
 import BorrowForm from "../components/BorrowForm.vue";
 import erImg from "../assets/image/soldier.jpg";
-import img1 from "../assets/image/soldier.jpg";
-import img2 from "../assets/image/soldier.jpg";
-import img3 from "../assets/image/soldier.jpg";
-import img4 from "../assets/image/soldier.jpg";
 
 const router = useRouter();
 const route = useRoute();
 const emit = defineEmits(["borrow"]);
-
+const activeTab = ref("detail");
 const user = ref(JSON.parse(localStorage.getItem("user")));
 
 const isStaff = computed(() => {
   return user.value?.role === "staff";
 });
 
-const relatedBooks = [
-  {
-    _id: 1,
-    TenSach: "Sách 1",
-    TacGia: "Tác giả A",
-    nxb_info: { TenNXB: "NXB Trẻ" },
-    image: img1,
-    rate: 4,
-  },
-  {
-    _id: 2,
-    TenSach: "Sách 2",
-    TacGia: "Tác giả B",
-    nxb_info: { TenNXB: "NXB Kim Đồng" },
-    image: img2,
-    rate: 5,
-  },
-  {
-    _id: 3,
-    TenSach: "Sách 3",
-    TacGia: "Tác giả C",
-    nxb_info: { TenNXB: "NXB Giáo Dục" },
-    image: img3,
-    rate: 3,
-  },
-  {
-    _id: 4,
-    TenSach: "Sách 4",
-    TacGia: "Tác giả D",
-    nxb_info: { TenNXB: "NXB Văn Học" },
-    image: img4,
-    rate: 4,
-  },
-];
+const relatedBooks = ref([]);
+
+const getRelatedBooks = async () => {
+  try {
+    const data = await BookService.getRelated(route.params.id);
+
+    relatedBooks.value = data.map((item) => ({
+      ...item,
+      image: item.image ? `http://localhost:3000/api/upload/${item.image}` : erImg,
+      rate: item.rate ?? 0,
+    }));
+  } catch (err) {
+    console.error(err);
+  }
+};
 
 const showBorrowForm = ref(false);
 
@@ -88,14 +65,15 @@ const getBook = async () => {
       image: data.image ? `http://localhost:3000/api/upload/${data.image}` : erImg,
       rate: data.rate ?? 0,
     };
+    await getRelatedBooks();
+    // console.log(book.value.theloai_info);
   } catch (err) {
     console.error(err);
   }
 };
 
 const handleEdit = () => {
-  // chuyển sang trang edit
-  console.log("edit");
+  router.push(`/staff/book/edit/${book.value._id}`);
 };
 
 const handleDelete = async () => {
@@ -192,22 +170,74 @@ const handleAddCart = () => {
       </div>
     </div>
 
-    <!-- REVIEW -->
     <div class="review-section">
+      <!-- TABS -->
       <div class="review-tabs">
-        <button class="tab">Reviews</button>
+        <button class="tab" :class="{ active: activeTab === 'detail' }" @click="activeTab = 'detail'">Chi tiết sản phẩm</button>
+
+        <button class="tab" :class="{ active: activeTab === 'review' }" @click="activeTab = 'review'">Đánh giá</button>
       </div>
 
-      <div class="review-box">
-        <h3 class="review-title">Customer Reviews</h3>
+      <!-- TAB: DETAIL -->
+      <div v-if="activeTab === 'detail'" class="review-box">
+        <table class="detail-table">
+          <tr>
+            <td>Tên sách</td>
+            <td>{{ book.TenSach }}</td>
+          </tr>
+
+          <tr>
+            <td>Tác giả</td>
+            <td>{{ book.TacGia }}</td>
+          </tr>
+
+          <tr>
+            <td>Nhà xuất bản</td>
+            <td>{{ book.nxb_info?.TenNXB }}</td>
+          </tr>
+
+          <tr>
+            <td>Năm xuất bản</td>
+            <td>{{ book.NamXuatBan }}</td>
+          </tr>
+
+          <tr>
+            <td>Số lượng còn lại</td>
+            <td>{{ book.SoQuyen }}</td>
+          </tr>
+
+          <tr>
+            <td>Ngôn ngữ</td>
+            <td>English</td>
+          </tr>
+
+          <tr>
+            <td>Thể loại</td>
+            <td>
+              <span v-for="cate in book.theloai_info || []" :key="cate._id" class="tag">
+                {{ cate.TenTheLoai }}
+              </span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Mô tả</td>
+            <td>{{ book.MoTa || "Chưa có mô tả" }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- TAB: REVIEW -->
+      <div v-if="activeTab === 'review'" class="review-box">
+        <h3 class="review-title">Đánh giá khách hàng</h3>
 
         <div class="review-summary">
           <div class="summary-left">
             <div class="stars">
               <font-awesome-icon v-for="n in 5" :key="n" icon="star" />
             </div>
-            <p>4.33 out of 5</p>
-            <span>Based on 3 reviews</span>
+            <p>4.33 / 5</p>
+            <span>Dựa trên 3 đánh giá</span>
           </div>
 
           <div class="summary-middle">
@@ -220,35 +250,7 @@ const handleAddCart = () => {
           </div>
 
           <div class="summary-right">
-            <button class="btn-review">Write a review</button>
-          </div>
-        </div>
-
-        <div class="review-list">
-          <div class="review-item">
-            <div class="review-header">
-              <div class="stars">
-                <font-awesome-icon v-for="n in 5" :key="n" icon="star" />
-              </div>
-              <span class="date">01/14/2023</span>
-            </div>
-
-            <div class="review-user">Jonny</div>
-            <div class="review-title-item">Good Book</div>
-            <p class="review-content">Thit meo rat ngon!</p>
-          </div>
-
-          <div class="review-item">
-            <div class="review-header">
-              <div class="stars">
-                <font-awesome-icon v-for="n in 5" :key="n" icon="star" />
-              </div>
-              <span class="date">10/28/2027</span>
-            </div>
-
-            <div class="review-user">Lệ Phi Vũ</div>
-            <div class="review-title-item">Very nice</div>
-            <p class="review-content">Tôi thích cuốn này lắm, nó khiến tôi nhận ra cuộc đời này tươi đẹp thế nào!!!</p>
+            <button class="btn">Viết đánh giá</button>
           </div>
         </div>
       </div>
@@ -259,7 +261,7 @@ const handleAddCart = () => {
       <h2 class="related-title">You may also like</h2>
 
       <div class="related-list">
-        <div v-for="item in relatedBooks" :key="item._id" class="book-card">
+        <div v-for="item in relatedBooks" :key="item._id" class="book-card" @click="router.push(`/book/${item._id}`)">
           <div class="book-image-box">
             <img :src="item.image" class="book-image" />
 

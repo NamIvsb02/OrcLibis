@@ -238,7 +238,7 @@ li {
   opacity: 1;
   transform: scale(0);
   transition: transform 0.4s;
-  background: url(../image/bg.png) no-repeat center/contain;
+  background: url(../image/pawrb.png) no-repeat center/contain;
 }
 
 .nav__overlay .nav__list-item::after {

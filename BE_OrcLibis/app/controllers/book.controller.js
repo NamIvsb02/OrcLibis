@@ -83,3 +83,21 @@ exports.deleteAll = async (req, res, next) => {
     return next(new ApiError(500, "An error occurred while removing all books"));
   }
 };
+
+exports.getRelated = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const bookService = new BookService(MongoDB.client);
+    const book = await bookService.findById(id);
+
+    if (!book) return res.status(404).send("Not found");
+
+    const related = await bookService.findRelated(book.MaTheLoai, id);
+
+    res.send(related);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error");
+  }
+};

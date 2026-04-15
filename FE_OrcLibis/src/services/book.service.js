@@ -22,6 +22,9 @@ class BookService {
   async delete(id) {
     return (await this.api.delete(`/${id}`)).data;
   }
+  async getRelated(id) {
+    return (await this.api.get(`/${id}/related`)).data;
+  }
 }
 
 export default new BookService("/api/book");

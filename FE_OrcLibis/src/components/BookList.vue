@@ -3,6 +3,21 @@ import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import BookService from "../services/book.service";
 import erImg from "../assets/image/soldier.jpg";
+import CategoryService from "../services/category.service";
+import { computed } from "vue";
+
+const filteredBooks = computed(() => {
+  if (selectedCategories.value.length === 0) return books.value;
+
+  return books.value.filter((book) => {
+    if (!Array.isArray(book.MaTheLoai)) return false;
+
+    return book.MaTheLoai.some((catId) => selectedCategories.value.includes(catId.toString()));
+  });
+});
+
+const categories = ref([]);
+const selectedCategories = ref([]);
 
 const books = ref([]);
 const loading = ref(false);
@@ -30,8 +45,17 @@ const goToDetail = (id) => {
   router.push(`/book/${id}`);
 };
 
+const getAllCategories = async () => {
+  try {
+    categories.value = await CategoryService.getAll();
+  } catch (error) {
+    console.error("Lỗi lấy thể loại:", error);
+  }
+};
+
 onMounted(() => {
   getAllBooks();
+  getAllCategories();
 });
 </script>
 
@@ -59,10 +83,10 @@ onMounted(() => {
         <div class="filter-title">Category</div>
 
         <div class="filter-content">
-          <label><input type="checkbox" /> Programming (4)</label>
-          <label><input type="checkbox" /> Backend (2)</label>
-          <label><input type="checkbox" /> Frontend (3)</label>
-          <label><input type="checkbox" /> Database (2)</label>
+          <label v-for="cat in categories" :key="cat._id" :class="{ active: selectedCategories.includes(cat._id) }">
+            <input type="checkbox" :value="cat._id" v-model="selectedCategories" />
+            {{ cat.TenTheLoai }}
+          </label>
         </div>
       </div>
 
@@ -88,12 +112,14 @@ onMounted(() => {
         <div class="sort-right">
           <button class="sort-btn">Sort By</button>
 
-          <span class="result-count"> {{ books.length }} results </span>
+          <span class="result-count"> {{ filteredBooks.length }} results </span>
         </div>
       </div>
 
       <div :class="['book-grid', viewMode]">
-        <div v-for="book in books" :key="book._id" class="book-card" @click="goToDetail(book._id)">
+        <div v-for="book in filteredBooks" :key="book._id" class="book-card" @click="goToDetail(book._id)">
+          <!-- XÓA -->
+          <!-- <p>{{ book.MaTheLoai }}</p> -->
           <div class="book-image-box">
             <img :src="book.image" class="book-image" />
             <div class="book-actions">

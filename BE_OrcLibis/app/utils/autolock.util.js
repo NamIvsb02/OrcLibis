@@ -9,6 +9,7 @@ async function autoLockOverdueReaders() {
     const readerService = new ReaderService(MongoDB.client);
 
     const overdueList = await borrowService.findOverdue();
+    console.log("Overdue list:", overdueList);
 
     if (overdueList.length === 0) {
       console.log("AutoLock: No overdue records.");
@@ -16,6 +17,7 @@ async function autoLockOverdueReaders() {
     }
 
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
     await borrowService.Borrow.updateMany(
       {
@@ -31,15 +33,15 @@ async function autoLockOverdueReaders() {
     for (const id of uniqueReaders) {
       const reader = await readerService.findById(id);
 
-      // ❗ nếu đã bị lock rồi thì bỏ qua (không gửi lại mail)
-      if (reader?.TrangThaiThe === "locked") continue;
-
       // 1. Lock
       await readerService.lock(id);
 
       // 2. Gửi mail (nếu có email)
       if (reader?.Email) {
-        await sendOverdueEmail(reader.Email, reader.HoTen);
+        const readerBorrows = overdueList.filter((b) => b.MaDocGia.toString() === id);
+        console.log("📧 Preparing to send mail:", reader.Email); // 👈 THÊM Ở ĐÂY
+
+        await sendOverdueEmail(reader.Email, reader.HoTen, readerBorrows);
       }
     }
 
@@ -52,10 +54,10 @@ async function autoLockOverdueReaders() {
 function startAutoLock() {
   autoLockOverdueReaders();
 
-  // setInterval(() => {
-  //   console.log("⏱ AutoLock running...");
-  //   autoLockOverdueReaders();
-  // }, 60 * 1000);
+  setInterval(() => {
+    console.log("⏱ AutoLock running...");
+    autoLockOverdueReaders();
+  }, 60 * 1000);
 }
 
 module.exports = startAutoLock;

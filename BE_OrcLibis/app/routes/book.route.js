@@ -20,7 +20,6 @@ router.post("/upload", upload.single("image"), (req, res) => {
 });
 
 router.route("/").get(BookController.findAll).post(BookController.create).delete(BookController.deleteAll);
-
+router.get("/:id/related", BookController.getRelated);
 router.route("/:id").get(BookController.findOne).put(BookController.update).delete(BookController.delete);
-
 module.exports = router;

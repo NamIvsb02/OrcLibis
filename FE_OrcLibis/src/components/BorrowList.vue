@@ -36,17 +36,29 @@ const getDueDate = (item) => {
 };
 
 const checkOverdue = (item) => {
-  if (normalize(item.TrangThai) !== "đang mượn" || !item.NgayTra) return false;
-  return new Date() > new Date(item.NgayTra);
+  const status = normalize(item.TrangThai);
+
+  if (status === "quá hạn") return true;
+
+  if (status !== "đang mượn" || !item.NgayTra) return false;
+
+  const today = new Date();
+  const due = new Date(item.NgayTra);
+
+  // reset giờ về 00:00:00
+  today.setHours(0, 0, 0, 0);
+  due.setHours(0, 0, 0, 0);
+
+  return today > due;
 };
 
 // filter
 const filteredBorrows = computed(() => {
-  let result = props.borrows;
+  let result = [...props.borrows];
 
   if (currentTab.value !== "all") {
     if (currentTab.value === "overdue") {
-      result = result.filter((b) => normalize(b.TrangThai) === "đang mượn" && checkOverdue(b));
+      result = result.filter((b) => checkOverdue(b));
     } else {
       result = result.filter((b) => normalize(b.TrangThai) === normalize(currentTab.value));
     }
@@ -62,7 +74,7 @@ const countByStatus = (status) => {
   if (status === "all") return data.length;
 
   if (status === "overdue") {
-    return data.filter((b) => normalize(b.TrangThai) === "đang mượn" && checkOverdue(b)).length;
+    return data.filter((b) => checkOverdue(b)).length;
   }
 
   return data.filter((b) => normalize(b.TrangThai) === normalize(status)).length;
@@ -122,10 +134,6 @@ const countByStatus = (status) => {
               <span class="status" :class="item.TrangThai.replace(/\s/g, '')">
                 {{ item.TrangThai }}
               </span>
-
-              <div v-if="checkOverdue(item)">
-                <span class="overdue-badge">Quá hạn</span>
-              </div>
             </td>
             <td v-if="isStaff" class="text-muted">
               {{ item.docgia_info?.HoTen || "Không rõ" }}

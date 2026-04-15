@@ -15,7 +15,7 @@
       </div>
 
       <div class="header__top-right">
-        <a href="#"><font-awesome-icon :icon="['fab', 'twitter']" /></a>
+        <a href="#"><font-awesome-icon :icon="['fab', 'x-twitter']" /></a>
         <a href="#"><font-awesome-icon :icon="['fab', 'facebook']" /></a>
         <a href="#"><font-awesome-icon :icon="['fab', 'youtube']" /></a>
       </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="page-wrapper">
-    <Form class="product-form" :validation-schema="bookFormSchema" :initial-values="initialBook" @submit="submitBook">
+    <Form :key="initialBook._id" class="product-form" :validation-schema="bookFormSchema" :initial-values="initialBook" @submit="submitBook">
       <aside class="form-sidebar">
         <div class="card">
           <h3 class="card-title">Book Images</h3>
@@ -22,23 +22,23 @@
 
       <main class="form-main">
         <div class="card">
-          <h3 class="card-title">Information</h3>
+          <h3 class="card-title">Thông tin</h3>
 
           <div class="form-group">
-            <label>Book Name</label>
+            <label>Tên Sách</label>
             <Field name="TenSach" type="text" placeholder="Enter book name" />
             <ErrorMessage name="TenSach" class="error" />
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label>Author</label>
+              <label>Tác Giả</label>
               <Field name="TacGia" type="text" />
             </div>
             <div class="form-group">
-              <label>Publisher</label>
+              <label>Nhà xuất bản</label>
               <Field name="MaNXB" as="select">
-                <option value="" disabled>-- Choose Publisher --</option>
+                <option value="" disabled>-- Chọn NXB --</option>
                 <option v-for="pub in publishers" :key="pub._id" :value="pub._id">
                   {{ pub.TenNXB }}
                 </option>
@@ -47,7 +47,7 @@
           </div>
 
           <div class="form-group">
-            <label>Categories</label>
+            <label>Thể loại</label>
 
             <div class="category-box">
               <!-- SELECT -->
@@ -68,17 +68,23 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label>Mô tả</label>
+            <Field name="MoTa" as="textarea" placeholder="Nhập mô tả sách..." />
+            <ErrorMessage name="MoTa" class="error" />
+          </div>
+
           <div class="form-row three-cols">
             <div class="form-group">
-              <label>Quantity</label>
+              <label>Số lượng</label>
               <Field name="SoQuyen" type="number" />
             </div>
             <div class="form-group">
-              <label>Year Publish</label>
+              <label>Năm Phát Hành</label>
               <Field name="NamXuatBan" type="number" />
             </div>
             <div class="form-group">
-              <label>Rating</label>
+              <label>Đánh giá</label>
               <Field name="rate" type="number" step="1" :max="5" />
             </div>
           </div>
@@ -119,6 +125,8 @@ export default {
         .number()
         .transform((val) => (isNaN(val) ? undefined : val))
         .required(),
+
+      MoTa: yup.string().max(1000, "Mô tả tối đa 1000 ký tự"),
     });
 
     return {
@@ -135,6 +143,7 @@ export default {
         image: "",
         rate: 0,
         MaTheLoai: [],
+        MoTa: "",
       },
     };
   },
@@ -211,7 +220,6 @@ export default {
         this.$router.push("/staff/book");
       } catch (error) {
         console.log("Lỗi thêm sách:", error);
-        alert("Lỗi khi thêm sách");
       }
     },
 
@@ -229,10 +237,14 @@ export default {
       if (!id) return;
 
       if (!this.initialBook.MaTheLoai.includes(id)) {
-        this.initialBook.MaTheLoai.push(id);
+        this.initialBook.MaTheLoai = [...this.initialBook.MaTheLoai, id];
       }
 
-      event.target.value = ""; // reset select
+      event.target.value = "";
+    },
+
+    removeCategory(id) {
+      this.initialBook.MaTheLoai = this.initialBook.MaTheLoai.filter((i) => i !== id);
     },
   },
 };

@@ -11,6 +11,7 @@ class BookService {
       SoQuyen: payload.SoQuyen,
       NamXuatBan: payload.NamXuatBan,
       MaNXB: ObjectId.isValid(payload.MaNXB) ? new ObjectId(payload.MaNXB) : null,
+      MoTa: payload.MoTa,
       TacGia: payload.TacGia,
       image: payload.image,
       rate: payload.rate,
@@ -45,7 +46,7 @@ class BookService {
       },
       {
         $lookup: {
-          from: "Category",
+          from: "category",
           localField: "MaTheLoai",
           foreignField: "_id",
           as: "theloai_info",
@@ -60,6 +61,34 @@ class BookService {
       },
     ]);
     return await cursor.toArray();
+  }
+
+  async findRelated(maTheLoai, excludeId) {
+    return await this.Book.aggregate([
+      {
+        $match: {
+          MaTheLoai: { $in: maTheLoai.map((id) => new ObjectId(id)) },
+          _id: { $ne: new ObjectId(excludeId) },
+        },
+      },
+      {
+        $lookup: {
+          from: "NhaXuatBan",
+          localField: "MaNXB",
+          foreignField: "_id",
+          as: "nxb_info",
+        },
+      },
+      {
+        $unwind: {
+          path: "$nxb_info",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $limit: 4,
+      },
+    ]).toArray();
   }
 
   async findById(id) {
@@ -78,11 +107,11 @@ class BookService {
 
     const result = await this.Book.findOneAndUpdate(filter, { $set: update }, { returnDocument: "after" });
 
-    if (!result || !result.value) {
+    if (!result) {
       return null;
     }
 
-    return result.value;
+    return result;
   }
 
   async delete(id) {

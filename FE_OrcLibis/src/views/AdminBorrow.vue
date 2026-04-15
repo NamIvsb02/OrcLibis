@@ -7,7 +7,7 @@
       </div>
     </div>
   </section>
-  <div class="m-auto" style="max-width: 1200px">
+  <div class="m-auto" style="max-width: 1400px">
     <BookBorrowList :borrows="borrows" :role="currentUser?.role" @refresh="fetchAllBorrows">
       <template #actions="{ item }">
         <div v-if="canApprove && item.TrangThai === 'Chờ duyệt'" class="d-flex gap-2 justify-content-end borrow-btn-box">
