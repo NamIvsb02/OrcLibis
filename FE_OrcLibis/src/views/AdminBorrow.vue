@@ -10,14 +10,14 @@
   <div class="m-auto" style="max-width: 1400px">
     <BookBorrowList :borrows="borrows" :role="currentUser?.role" @refresh="fetchAllBorrows">
       <template #actions="{ item }">
+        <!-- STAFF duyệt -->
         <div v-if="canApprove && item.TrangThai === 'Chờ duyệt'" class="d-flex gap-2 justify-content-end borrow-btn-box">
           <button class="cancel-button-borrow btn btn-success btn-sm" @click="handleApprove(item)">Accept</button>
 
           <button class="deny-button-borrow btn btn-danger btn-sm" @click="handleReject(item)">Deny</button>
         </div>
 
-        <!-- STAFF / ADMIN trả sách -->
-        <div v-else-if="canApprove && item.TrangThai === 'Đang mượn'">
+        <div v-else-if="canApprove && (item.TrangThai === 'Đang mượn' || item.TrangThai === 'Quá hạn')">
           <button class="cancel-button-borrow m-auto" @click="handleReturn(item)">Trả sách</button>
         </div>
 

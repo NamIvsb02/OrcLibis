@@ -131,8 +131,8 @@ const countByStatus = (status) => {
             </td>
 
             <td>
-              <span class="status" :class="item.TrangThai.replace(/\s/g, '')">
-                {{ item.TrangThai }}
+              <span class="status" :class="checkOverdue(item) ? 'Quáhạn' : item.TrangThai.replace(/\s/g, '')">
+                {{ checkOverdue(item) ? "Quá hạn" : item.TrangThai }}
               </span>
             </td>
             <td v-if="isStaff" class="text-muted">
@@ -140,6 +140,7 @@ const countByStatus = (status) => {
             </td>
             <td>
               <div class="actions">
+                <!-- slot custom -->
                 <slot name="actions" :item="item"></slot>
               </div>
             </td>

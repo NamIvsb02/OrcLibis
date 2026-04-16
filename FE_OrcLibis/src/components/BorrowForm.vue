@@ -9,6 +9,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["close", "confirm"]);
+const loading = ref(false);
 
 const currentUser = JSON.parse(localStorage.getItem("user")) || {};
 
@@ -61,7 +62,7 @@ const submitBorrow = () => {
   }
 
   const muonDate = new Date();
-
+  loading.value = true;
   const payload = {
     MaSach: props.book._id,
     MaDocGia: currentUser._id,
@@ -95,7 +96,10 @@ const submitBorrow = () => {
 
         <div class="form-actions">
           <button type="button" class="btn btn-light" @click="$emit('close')">Hủy</button>
-          <button type="submit" class="btn btn-primary">Xác nhận</button>
+
+          <button type="submit" class="btn btn-primary" :disabled="loading">
+            {{ loading ? "Đang gửi..." : "Xác nhận" }}
+          </button>
         </div>
       </Form>
     </div>
