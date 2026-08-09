@@ -144,16 +144,25 @@ export default {
   },
 
   mounted() {
-    const user = JSON.parse(localStorage.getItem("user"));
+    this.loadUser();
+    window.addEventListener("user-updated", this.loadUser);
+  },
 
-    if (user) {
-      this.Username = user.Username || "User";
-      this.avatar = user.avatar || avatarImg;
-      this.isLogin = true;
-    }
+  beforeUnmount() {
+    window.removeEventListener("user-updated", this.loadUser);
   },
 
   methods: {
+    loadUser() {
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      if (user) {
+        this.Username = user.Username || "User";
+        this.avatar = user.Avatar ? `http://localhost:3000/api/upload/${user.Avatar}` : avatarImg;
+        this.isLogin = true;
+      }
+    },
+
     handleSearch() {
       console.log("Search:", this.search);
     },

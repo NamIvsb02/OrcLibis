@@ -25,6 +25,13 @@ class ReaderService {
   async update(id, data) {
     return (await this.api.put(`/${id}`, data)).data;
   }
+  async uploadAvatar(formData) {
+    return (
+      await this.api.post("/upload", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+    ).data;
+  }
   async delete(id) {
     return (await this.api.delete(`/${id}`)).data;
   }

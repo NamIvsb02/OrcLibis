@@ -14,6 +14,7 @@ class ReaderService {
       SoDienThoai: payload.SoDienThoai,
       Email: payload.Email,
       TrangThaiThe: payload.TrangThaiThe || "active",
+      Avatar: payload.Avatar,
     };
     Object.keys(reader).forEach((key) => reader[key] === undefined && delete reader[key]);
     return reader;
@@ -33,6 +34,12 @@ class ReaderService {
   async findUsername(username) {
     return await this.Reader.findOne({
       Username: { $regex: new RegExp(`^${username}$`), $options: "i" },
+    });
+  }
+
+  async findEmail(email) {
+    return await this.Reader.findOne({
+      Email: { $regex: new RegExp(`^${email}$`), $options: "i" },
     });
   }
 

@@ -5,11 +5,36 @@ const jwt = require("jsonwebtoken");
 const config = require("../config/index.js");
 
 exports.create = async (req, res, next) => {
-  if (!req.body?.Username || !req.body?.Password) {
-    return next(new ApiError(400, "Username and Password can't be empty"));
+  const { Username, Password, Email, SoDienThoai } = req.body || {};
+
+  if (!Username || !Password || !Email || !SoDienThoai) {
+    return next(new ApiError(400, "Username, Password, Email and Phone Number can't be empty"));
   }
+  if (Username.length < 6 || Username.length > 20) {
+    return next(new ApiError(400, "Username must be 6-20 characters"));
+  }
+  if (Password.length < 8) {
+    return next(new ApiError(400, "Password must be at least 8 characters"));
+  }
+  if (!/^\S+@\S+\.\S+$/.test(Email)) {
+    return next(new ApiError(400, "Invalid email format"));
+  }
+  if (!/^\d{10,11}$/.test(SoDienThoai)) {
+    return next(new ApiError(400, "Phone number must be 10-11 digits"));
+  }
+
   try {
     const readerService = new ReaderService(MongoDB.client);
+
+    const existedUsername = await readerService.findUsername(Username);
+    if (existedUsername) {
+      return next(new ApiError(400, "Username already exists"));
+    }
+    const existedEmail = await readerService.findEmail(Email);
+    if (existedEmail) {
+      return next(new ApiError(400, "Email already exists"));
+    }
+
     const document = await readerService.create(req.body);
     return res.send(document);
   } catch (error) {
@@ -47,7 +72,12 @@ exports.findUsername = async (req, res, next) => {
 };
 
 exports.login = async (req, res, next) => {
-  const { Username, Password } = req.body;
+  const { Username, Password } = req.body || {};
+
+  if (!Username || !Password) {
+    return next(new ApiError(400, "Username and Password can't be empty"));
+  }
+
   try {
     const readerService = new ReaderService(MongoDB.client);
     const reader = await readerService.findUsername(Username);
@@ -64,6 +94,7 @@ exports.login = async (req, res, next) => {
         _id: reader._id,
         Ten: reader.Ten,
         Username: reader.Username,
+        Avatar: reader.Avatar,
         role: "user",
       },
     });

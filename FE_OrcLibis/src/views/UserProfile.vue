@@ -39,6 +39,13 @@ export default {
       await ReaderService.update(id, data);
 
       this.user = await ReaderService.get(id); // 👈 lấy lại data chuẩn từ server
+
+      const userLocal = JSON.parse(localStorage.getItem("user"));
+      if (userLocal) {
+        userLocal.Avatar = this.user.Avatar;
+        localStorage.setItem("user", JSON.stringify(userLocal));
+        window.dispatchEvent(new Event("user-updated"));
+      }
     },
   },
 

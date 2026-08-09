@@ -1,6 +1,6 @@
 <template>
   <div class="profile-sidebar">
-    <img class="profile-sidebar__avatar" :src="user.avatar || defaultAvatar" />
+    <img class="profile-sidebar__avatar" :src="avatarSrc" />
 
     <!-- TÊN -->
     <div class="profile-sidebar__name">
@@ -35,9 +35,13 @@ export default {
   },
 
   computed: {
+    avatarSrc() {
+      if (!this.user?.Avatar) return this.defaultAvatar;
+      return `http://localhost:3000/api/upload/${this.user.Avatar}`;
+    },
+
     roleText() {
       if (!this.user) return "";
-
       if (this.user.role === "staff") return "Quản lý";
       if (this.user.role === "user") return "Độc giả";
       return "User";
